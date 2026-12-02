@@ -635,7 +635,7 @@ function kbj_installatie_vacatures() {
 		array(
 			'titel'  => 'Nachtdienst',
 			'velden' => array(
-				'uren'      => 'Minimaal 24 uur per week',
+				'uren'      => 'In overleg',
 				'opleiding' => 'Zorgdiploma, minimaal Helpende Plus',
 				'salaris'   => 'CAO VVT',
 				'diensten'  => 'Nachtdiensten',
@@ -679,6 +679,11 @@ function kbj_vacature_titel( $delen ) {
 
 	$id   = get_queried_object_id();
 	$uren = kbj_vacature_veld( $id, 'uren' );
+
+	// Alleen een echt aantal uren hoort in de titel; "In overleg" niet.
+	if ( ! preg_match( '/\d/', $uren ) ) {
+		$uren = '';
+	}
 
 	// Midden in de titel: "Minimaal 24 uur" wordt "minimaal 24 uur".
 	if ( '' !== $uren ) {

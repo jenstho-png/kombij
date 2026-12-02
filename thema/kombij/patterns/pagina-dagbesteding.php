@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Dagbesteding.
  */
 
-echo kbj_kort( array( array( 'Ma t/m vr', 'van 10:30 tot 16:30' ), array( '2 dagen', 'per week, u kiest welke' ), array( 'WMO', 'of WLZ, of particulier' ), array( 'Samen', 'koffie, lunch en activiteiten' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( 'Ma t/m vr', 'van 10:30 tot 16:30' ), array( 'Minimaal 2', 'dagen per week, u kiest welke' ), array( 'WMO', 'WLZ, PGB of particulier' ), array( 'Samen', 'koffie, lunch en activiteiten' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Wat kunt u nog, en wat vindt u leuk?' )
 	. kbj_p( 'Misschien kwam het er nooit van om hobby’s te hebben, of lukt wat u altijd deed niet meer. Samen zoeken we wat bij u past.' )

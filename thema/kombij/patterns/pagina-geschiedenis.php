@@ -6,7 +6,7 @@
  * Description: De geschiedenis van het gebouw als tijdlijn, met een album vol foto's.
  */
 
-echo kbj_kort( array( array( '1869', 'gebouwd aan de Raadhuisdijk' ), array( 'Van Dijk', 'Cornelis van Dijk, de architect' ), array( '2001', 'een beschermd rijksmonument' ), array( '2026', 'KomBij opent de deuren' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '1868', 'gebouwd aan de Raadhuisdijk' ), array( 'Van Dijk', 'Cornelis van Dijk, de architect' ), array( '2001', 'een beschermd rijksmonument' ), array( '2026', 'KomBij opent de deuren' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 /*
  * De feiten komen van de Rijksdienst voor het Cultureel Erfgoed (monument

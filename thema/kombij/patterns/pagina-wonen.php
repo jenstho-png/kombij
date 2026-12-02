@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Wonen met zorg.
  */
 
-echo kbj_kort( array( array( '6', 'bewoners, een klein huis' ), array( '24 uur', 'zorg, dag en nacht dichtbij' ), array( 'Vanaf € 985', 'per maand voor de kamer' ), array( 'WLZ', 'met een WLZ-indicatie' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '6', 'bewoners' ), array( '24 uur', 'zorg, dag en nacht dichtbij' ), array( 'Vanaf € 985', 'per maand, met servicekosten' ), array( 'WLZ', 'of een PGB' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Leven zoals u gewend bent' )
 	. kbj_p( 'U wilt zelf bepalen hoe uw dag eruitziet, ook als dat lastiger wordt. Wij kijken met u mee en regelen wat niet meer lukt.' )
@@ -35,8 +35,8 @@ echo kbj_beeldband( 'shoot-lamp-vide.webp', 'Uw eigen plek in een monument. <spa
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_sectiekop(
 		'Wonen bij KomBij',
-		'Een eigen kamer in een klein huis',
-		'Wij bieden plaats aan zes bewoners met een WLZ-indicatie. U heeft een eigen zit-slaapkamer en deelt de rest van het huis met de andere bewoners.',
+		'Een eigen kamer, een gedeeld huis',
+		'Wij bieden plaats aan zes bewoners met een WLZ-indicatie of een PGB. U heeft een eigen zit-slaapkamer en deelt de rest van het huis met de andere bewoners.',
 		false
 	)
 	. kbj_lijst(
@@ -46,7 +46,6 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 			'Een atelier om te schilderen en te handwerken',
 			'Een fitnessruimte om elke dag te bewegen',
 			'Elke dag gebruik van de zoutkamer',
-			'Badkamers en toiletten in het huis',
 			'Een buitenruimte en wandelpaden langs de Maas',
 			'Een open deur: familie en vrienden zijn altijd welkom',
 		),
@@ -55,7 +54,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	. kbj_groep(
 		kbj_foto( 'shoot-keuken-raam.webp', 'De keuken en eettafel onder een hoog raam', array( 'vorm' => 'recht', 'verhouding' => '3/4', 'positie' => '50% 60%' ) )
 		. kbj_foto( 'lynn-kamer-wastafel2.webp', 'Een fauteuil bij het raam in een van de kamers', array( 'vorm' => 'recht', 'verhouding' => '3/4' ) )
-		. kbj_foto( 'shoot-badkamer-hout.webp', 'Een lichte badkamer met marmer en goudkleurige kraan', array( 'vorm' => 'recht', 'verhouding' => '3/4' ) )
+		. kbj_foto( 'lynn-koffie-drinken.webp', 'Een bewoner drinkt koffie aan de grote tafel in de huiskamer', array( 'vorm' => 'recht', 'verhouding' => '3/4', 'positie' => '50% 40%' ) )
 		. kbj_foto( 'shoot-glas-lampen.webp', 'De gewelven en ramen van glas-in-lood, gezien vanaf de tussenverdieping', array( 'vorm' => 'recht', 'verhouding' => '3/4', 'positie' => '80% 50%' ) ),
 		'kbj-strook'
 	),
@@ -68,13 +67,13 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 <!-- wp:pattern {"slug":"kombij/dag"} /-->
 <?php
 $voor_wie = kbj_kop( 2, 'Voor wie is wonen bij KomBij?' )
-	. kbj_lijst( array( 'U kunt niet meer zelfstandig wonen', 'U heeft 24 uur per dag zorg of toezicht nodig', 'Bijvoorbeeld bij dementie of intensieve verzorging' ), 'kbj-lijst' )
+	. kbj_lijst( array( 'U kunt niet meer zelfstandig wonen', 'U heeft 24 uur per dag zorg of toezicht nodig', 'Bijvoorbeeld bij dementie' ), 'kbj-lijst' )
 	. kbj_p( 'Eerst maken we kennis, met u en uw familie. Samen maken we een zorgplan, met daarin ook wat u leuk vindt.' );
 
 $kosten = kbj_kader(
 	kbj_kop( 3, 'Wat kost wonen?' )
 	. kbj_p( 'Wonen vanaf € 985 per maand', 'kbj-prijs' )
-	. kbj_p( 'Voor de kamer, zonder servicekosten en zorg. De zorg gaat via de WLZ, met een eigen bijdrage aan het CAK. We rekenen het graag samen met u uit.' )
+	. kbj_p( 'Inclusief servicekosten, exclusief zorgkosten. De zorg gaat via de WLZ of een PGB. Bij de WLZ betaalt u een eigen bijdrage aan het CAK. We rekenen het graag samen met u uit.' )
 	. kbj_p( '<a href="/kosten-en-financiering/">Meer over kosten en financiering</a>', 'kbj-verder' )
 );
 

@@ -18,7 +18,7 @@ $foto = function ( $bestand, $alt, $klasse = '', $positie = '50% 50%', $verhoudi
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	$foto( 'shoot-kerk-glas.webp', 'De gewelven en de hoge ramen van glas-in-lood in het gebouw van KomBij', 'kbj-hl-tint kbj-hl-tint--nacht kbj-hl-open__achter', '50% 50%', '16/9' )
 	. kbj_groep(
-		kbj_kop( 1, 'Een <span class="kbj-glanstekst">warm thuis,</span> voor als thuis niet meer gaat.', 'kbj-schuif' )
+		kbj_kop( 1, 'Een <span class="kbj-glanstekst">warm huis,</span> voor als het thuis niet meer gaat.', 'kbj-schuif' )
 		. kbj_p( 'Wonen, logeren en dagbesteding met zorg in een monumentaal gebouw in Maasbommel. Klein, huiselijk en dichtbij.', 'kbj-intro' )
 		. kbj_knoppen(
 			array(
@@ -50,8 +50,8 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	kbj_kop( 2, 'Wat zoekt u voor uw naaste?', 'kbj-schuif', true )
 	. kbj_p( 'Drie manieren om bij ons te zijn. Hetzelfde huis, hetzelfde vertrouwde team.', 'kbj-intro', true )
 	. kbj_groep(
-		$kaart( 'kerk', 'lynn-kamer-bed.webp', 'Een lichte kamer met een bed en een hoog raam met glas-in-lood', 'Een nieuw thuis', 'Een eigen kamer, met dag en nacht zorg dichtbij.', '/wonen-met-zorg/', 'Wonen met zorg', 'wonen' )
-		. $kaart( 'zee', 'lynn-kamer-fauteuil.webp', 'Een rustige logeerkamer met een fauteuil bij het raam', 'Even op adem komen', 'Uw naaste logeert een paar nachten bij ons. U rust uit, wij zorgen.', '/logeren-met-zorg/', 'Logeren met zorg', 'logeren' )
+		$kaart( 'kerk', 'lynn-kamer-bed.webp', 'Een lichte kamer met een bed en een hoog raam met glas-in-lood', 'Een nieuw thuis', 'Een eigen kamer, met 24-uurszorg.', '/wonen-met-zorg/', 'Wonen met zorg', 'wonen' )
+		. $kaart( 'zee', 'lynn-kamer-fauteuil.webp', 'Een rustige logeerkamer met een fauteuil bij het raam', 'Even op adem komen', 'Uw naaste logeert een periode bij ons. U rust uit, wij zorgen.', '/logeren-met-zorg/', 'Logeren met zorg', 'logeren' )
 		. $kaart( 'helder', 'lynn-sjoelen.webp', 'Gasten lachen samen bij het sjoelen', 'Gezellig de dag door', 'Koffie, bewegen en samen lunchen. Maandag tot en met vrijdag.', '/dagbesteding/', 'Dagbesteding', 'dagbesteding' ),
 		'kbj-hl-kaarten'
 	),
@@ -69,7 +69,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_groep(
 		kbj_groep(
-			kbj_kop( 2, 'Gebouwd in 1869. Nu weer vol leven.', 'kbj-schuif' )
+			kbj_kop( 2, 'Gebouwd in 1868. Nu weer vol leven.', 'kbj-schuif' )
 			. kbj_p( 'Waar het dorp vroeger samenkwam, wonen, logeren en lachen mensen nu samen. De hoge ramen en de gewelven bleven. De warmte kwam erbij.' )
 			. kbj_knoppen( array( array( 'tekst' => 'Bekijk de geschiedenis', 'url' => '/geschiedenis/' ), array( 'tekst' => 'Ons verhaal', 'url' => '/over-ons/', 'rand' => true ) ) ),
 			'kbj-hl-collage__tekst'
@@ -95,7 +95,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	$foto( 'shoot-gewelf-lamp.webp', '', 'kbj-hl-tint kbj-hl-tint--kerk kbj-hl-vlak__beeld', '50% 50%', '21/9' )
 	. kbj_groep(
 		kbj_kop( 2, 'Goed nieuws: het wordt meestal vergoed.', 'kbj-schuif' )
-		. kbj_p( 'Meestal via de WLZ of de WMO. Wij zoeken samen met u uit welke regeling voor u geldt, en helpen met de aanvraag.' )
+		. kbj_p( 'Meestal via de WLZ, de WMO of een PGB. Wij zoeken samen met u uit welke regeling voor u geldt, en helpen met de aanvraag.' )
 		. kbj_knoppen( array( array( 'tekst' => 'Zo werkt de vergoeding', 'url' => '/kosten-en-financiering/' ) ) ),
 		'kbj-hl-vlak__tekst'
 	),

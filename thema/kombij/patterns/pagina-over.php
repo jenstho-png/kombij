@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Over ons.
  */
 
-echo kbj_kort( array( array( '1869', 'gebouwd, nu een rijksmonument' ), array( '3', 'oprichters uit de regio' ), array( '6', 'bewoners, iedereen kent elkaar' ), array( 'Open deur', 'familie is altijd welkom' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '1868', 'gebouwd, nu een rijksmonument' ), array( '3', 'oprichters uit de regio' ), array( '6', 'bewoners, iedereen kent elkaar' ), array( 'Open deur', 'familie is altijd welkom' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Waarom KomBij?' )
 	. kbj_p( 'Geen instelling met lange gangen, maar een klein huis waar iedereen elkaar kent. Dat wilden Corrie, Chantal en Edwin maken.' )
@@ -51,7 +51,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 );
 
 $gebouw = kbj_kop( 2, 'De Lambertuskerk' )
-	. kbj_p( 'De kerk aan de Raadhuisdijk werd gebouwd in 1868 en 1869, in neogotische stijl. Het is een rijksmonument. Ruim 150 jaar kwam het dorp hier samen.' )
+	. kbj_p( 'De kerk aan de Raadhuisdijk werd gebouwd in 1868, in neogotische stijl. Het is een rijksmonument. Ruim 150 jaar kwam het dorp hier samen.' )
 	. kbj_p( 'Boven kwamen lichte kamers, beneden de huiskamer, het atelier en de dagbesteding.' )
 	. kbj_knoppen( array( array( 'tekst' => 'Bekijk de geschiedenis', 'url' => '/geschiedenis/' ) ) );
 
@@ -83,7 +83,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_sectiekop( 'De mensen', 'De familie achter KomBij', 'Samen met een team van verzorgenden, verpleegkundigen, activiteitenbegeleiders en vrijwilligers.', false )
-	. kbj_foto( 'lynn-familie.webp', 'Edwin, Chantal en Corrie, de familie achter KomBij', array( 'vorm' => 'recht', 'verhouding' => '21/9', 'positie' => '50% 35%' ) )
+	. kbj_foto( 'lynn-familie.webp', 'Edwin, Chantal en Corrie, de familie achter KomBij', array( 'vorm' => 'recht', 'verhouding' => '21/9', 'positie' => '50% 35%', 'bijschrift' => 'Van links naar rechts: Edwin, Chantal en Corrie' ) )
 	. kbj_lijst(
 		array(
 			'<strong>Corrie Roelofsen</strong><em>Oprichter</em><span>Voor vragen, aanmeldingen en rondleidingen spreekt u meestal eerst Corrie.</span>',

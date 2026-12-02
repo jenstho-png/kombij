@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Logeren met zorg.
  */
 
-echo kbj_kort( array( array( '2 nachten', 'of langer per keer' ), array( '24 uur', 'zorg, net als thuis' ), array( '3', 'vaste logeerblokken per week' ), array( 'Vaak', 'grotendeels vergoed' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '2 nachten', 'of langer per keer' ), array( '24 uur', 'zorg, net als thuis' ), array( 'PGB', 'ook mogelijk' ), array( 'Vaak', 'grotendeels vergoed' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Zorgen voor een ander is mooi, maar ook zwaar' )
 	. kbj_p( 'Veel mantelzorgers gaan lang door, tot het niet meer gaat. Logeren met zorg, ook wel respijtzorg, geeft u even ruimte. Om te slapen, op vakantie te gaan of even niets te hoeven.' )
@@ -57,23 +57,11 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 		array(
 			'<strong>Kennismaken</strong><span>U belt of mailt ons. We maken een afspraak en laten u het huis zien.</span>',
 			'<strong>Zorgplan</strong><span>Samen maken we afspraken over de zorg en over wat uw naaste leuk vindt. De zorg van thuis gaat bij ons gewoon door.</span>',
-			'<strong>Vaste dagen</strong><span>Een logeerperiode is minimaal 2 nachten. Liefst elke week op dezelfde dagen, dat geeft rust.</span>',
-			'<strong>Welkom</strong><span>Op de dag van aankomst is de kamer vanaf 10:00 klaar. Medicijnen neemt u mee in de verpakking van de apotheek.</span>',
+			'<strong>Logeerperiode</strong><span>Een logeerperiode is minimaal 2 nachten. Welke dagen, dat spreken we samen af.</span>',
+			'<strong>Welkom</strong><span>Op de dag van aankomst is de kamer vanaf 10:00 klaar. Medicijnen neemt u mee in een baxterrol van de apotheek.</span>',
 		),
 		'kbj-stappen',
 		true
-	)
-	. kbj_kader(
-		kbj_kop( 3, 'De vaste logeerblokken' )
-		. kbj_lijst(
-			array(
-				'Maandag tot en met woensdag',
-				'Woensdag tot en met vrijdag',
-				'Vrijdag tot en met maandag, het weekend',
-			),
-			'kbj-lijst'
-		),
-		'kbj-kader--ijs kbj-kader--ruimte'
 	),
 	array( 'klasse' => 'kbj-reveal' )
 );
@@ -82,18 +70,18 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	kbj_sectiekop(
 		'Kosten',
 		'Wat kost logeren?',
-		'Meestal via de WLZ of de WMO, en anders particulier. Vaak wordt het grootste deel vergoed.',
+		'Meestal via de WLZ, de WMO of een PGB, en anders particulier. Vaak wordt het grootste deel vergoed.',
 		false
 	)
 	. kbj_lijst(
 		array(
 			'<strong>WLZ</strong><em>Met een WLZ-indicatie</em><span>Logeren is dan meestal vergoed. U betaalt wel een eigen bijdrage aan het CAK, die hangt af van uw inkomen.</span>',
 			'<strong>WMO</strong><em>Via uw gemeente</em><span>Voor logeren is de WMO vaak niet genoeg. U betaalt dan zelf een deel bij.</span>',
-			'<strong>Particulier</strong><em>Zelf betalen</em><span>Zonder indicatie betaalt u zelf. U hoort vooraf wat het kost, en kunt betalen met een automatische incasso.</span>',
+			'<strong>PGB</strong><em>Persoonsgebonden budget</em><span>Heeft u een PGB vanuit de WLZ? Dan kunt u tot 156 etmalen per jaar bij ons logeren.</span>',
+			'<strong>Particulier</strong><em>Zelf betalen</em><span>Zonder indicatie betaalt u zelf. U hoort vooraf wat het kost.</span>',
 		),
-		'kbj-regelingen kbj-regelingen--drie'
+		'kbj-regelingen'
 	)
-	. kbj_p( 'Heeft u een PGB vanuit de WLZ? Dan kunt u tot 156 etmalen per jaar bij ons logeren. Bel ons gerust.', 'kbj-noot' )
 	. kbj_p( '<a href="' . esc_url( KBJ_URI . '/assets/documenten/algemene-voorwaarden-logeren.pdf' ) . '">Lees de voorwaarden voor logeren (pdf)</a>', 'kbj-verder' ),
 	array(
 		'achtergrond' => 'ijs',

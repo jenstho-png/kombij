@@ -6,11 +6,11 @@
  * Description: Het monumentale gebouw op een nachtblauw vlak: een grote, brede foto met de tekst eronder.
  */
 
-$kop   = kbj_kop( 2, 'Gebouwd in 1869. Nu weer vol leven.', 'kbj-schuif' );
+$kop   = kbj_kop( 2, 'Gebouwd in 1868. Nu weer vol leven.', 'kbj-schuif' );
 $tekst = kbj_p( 'Waar het dorp vroeger samenkwam, wonen, logeren en lachen mensen nu samen. De hoge ramen en de gewelven bleven. De warmte kwam erbij.' )
 	. kbj_lijst(
 		array(
-			'<strong>1869</strong>gebouwd',
+			'<strong>1868</strong>gebouwd',
 			'<strong>6</strong>woonplekken',
 			'<strong>24/7</strong>zorg dichtbij',
 		),

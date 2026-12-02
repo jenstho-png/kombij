@@ -6,13 +6,13 @@
  * Description: Alle secties onder de kop van de pagina Kosten en financiering.
  */
 
-echo kbj_kort( array( array( '3', 'manieren om zorg te betalen' ), array( 'Vaak', 'grotendeels vergoed' ), array( 'Vanaf € 985', 'per maand voor een kamer' ), array( 'Hulp', 'bij uw aanvraag' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '4', 'manieren om zorg te betalen' ), array( 'Vaak', 'grotendeels vergoed' ), array( 'Vanaf € 985', 'per maand voor een kamer' ), array( 'Hulp', 'bij uw aanvraag' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_sectiekop(
 		'De regelingen',
 		'Drie manieren om zorg te betalen',
-		'Meestal loopt het via de WLZ of de WMO. Zonder indicatie kan het ook: dan betaalt u zelf.',
+		'Meestal loopt het via de WLZ, de WMO of een PGB. Zonder indicatie kan het ook: dan betaalt u zelf.',
 		false
 	)
 	. kbj_lijst( kbj_regelingen(), 'kbj-regelingen kbj-regelingen--drie' )
@@ -25,21 +25,21 @@ $aanbod = kbj_kolommen(
 		array(
 			'inhoud' => kbj_kader(
 				kbj_kop( 3, 'Wonen' )
-				. kbj_p( 'Met een WLZ-indicatie. De kamer kost vanaf € 985 per maand, exclusief servicekosten en zorg. Voor de zorg betaalt u een eigen bijdrage aan het CAK.' )
+				. kbj_p( 'Met een WLZ-indicatie. De kamer kost vanaf € 985 per maand, inclusief servicekosten en exclusief zorgkosten. Het kan ook met een PGB. Bij de WLZ betaalt u voor de zorg een eigen bijdrage aan het CAK.' )
 				. kbj_p( '<a href="/wonen-met-zorg/">Meer over wonen</a>', 'kbj-verder' )
 			),
 		),
 		array(
 			'inhoud' => kbj_kader(
 				kbj_kop( 3, 'Logeren' )
-				. kbj_p( 'Via de WLZ, de WMO of particulier. Vaak wordt het grootste deel vergoed.' )
+				. kbj_p( 'Via de WLZ, de WMO, een PGB of particulier. Vaak wordt het grootste deel vergoed.' )
 				. kbj_p( '<a href="/logeren-met-zorg/">Meer over logeren</a>', 'kbj-verder' )
 			),
 		),
 		array(
 			'inhoud' => kbj_kader(
 				kbj_kop( 3, 'Dagbesteding' )
-				. kbj_p( 'Meestal via de WMO van uw gemeente, of via de WLZ. Zonder indicatie kan het particulier.' )
+				. kbj_p( 'Meestal via de WMO van uw gemeente, de WLZ of een PGB. Zonder indicatie kan het particulier.' )
 				. kbj_p( '<a href="/dagbesteding/">Meer over dagbesteding</a>', 'kbj-verder' )
 			),
 		),
