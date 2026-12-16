@@ -22,3 +22,10 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	. kbj_p( 'Heeft u een vraag over een van deze documenten? Mail naar ' . kbj_mail_link() . ' of bel ' . esc_html( kbj_tel_tekst() ) . '.' ),
 	array( 'boven' => '50' )
 );
+
+echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	kbj_kop( 2, 'Cookies' )
+	. kbj_p( 'Deze website plaatst geen cookies om u te volgen en gebruikt geen advertenties of bezoekersstatistieken van anderen. Uw browser onthoudt alleen twee kleine dingen, zodat de site prettig werkt: dat de animatie van het logo al is getoond, en dat u een melding heeft weggeklikt.' )
+	. kbj_p( 'Staat er een video op een pagina, dan wordt die pas geladen als u zelf op afspelen klikt. Dat gaat via de privacyvriendelijke versie van YouTube.' ),
+	array( 'boven' => '20' )
+);

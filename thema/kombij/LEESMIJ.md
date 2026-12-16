@@ -63,6 +63,16 @@ python3 gereedschap/verklein.py
 Vergeet je dat, dan valt de site vanzelf terug op het bronbestand. Er gaat dus
 niets kapot, het is alleen groter.
 
+Een foto toegevoegd of vervangen in `assets/foto`? Draai dan ook:
+
+```bash
+python3 gereedschap/fotos-klein.py
+```
+
+Dat maakt in `assets/foto/klein` een versie van 1080 pixels breed. Een telefoon
+haalt die op, een computer de grote. Zonder kleine versie werkt alles ook, de
+telefoon laadt dan alleen meer.
+
 ## Voor de klant
 
 Onder **Gegevens** in de zijbalk staan de bedrijfsgegevens: e-mail, telefoon,

@@ -113,6 +113,11 @@ function kbj_menu_lijst( $items, $kant ) {
 	$html = '';
 
 	foreach ( $items as $item ) {
+		if ( ! empty( $item['kinderen'] ) ) {
+			$html .= kbj_menu_groep( $item );
+			continue;
+		}
+
 		$huidig = untrailingslashit( $item['url'] ) === untrailingslashit( kbj_huidige_url() );
 
 		$html .= sprintf(
@@ -125,6 +130,114 @@ function kbj_menu_lijst( $items, $kant ) {
 	}
 
 	return sprintf( '<ul class="kbj-menu__lijst kbj-menu__lijst--%s">%s</ul>', esc_attr( $kant ), $html );
+}
+
+/**
+ * Wonen, logeren, dagbesteding en de zoutkamer samen onder één kopje.
+ *
+ * Staan die pagina's los in het menu, dan worden ze hier gebundeld onder
+ * "Aanbod", op de plek van de eerste. Zo blijft de balk rustig. De zoutkamer
+ * komt erbij als die pagina bestaat.
+ *
+ * @param array[] $items De menu-items.
+ * @return array[]
+ */
+function kbj_menu_groeperen( $items ) {
+	$volgorde = array(
+		'wonen-met-zorg'   => __( 'Wonen met zorg', 'kombij' ),
+		'logeren-met-zorg' => __( 'Logeren met zorg', 'kombij' ),
+		'dagbesteding'     => __( 'Dagbesteding', 'kombij' ),
+		'zoutkamer'        => __( 'Zoutkamer', 'kombij' ),
+	);
+
+	$slug = function ( $url ) {
+		return trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	};
+
+	$kinderen = array();
+	$plek     = null;
+	$rest     = array();
+
+	foreach ( $items as $item ) {
+		$naam = $slug( $item['url'] );
+
+		if ( isset( $volgorde[ $naam ] ) ) {
+			$kinderen[ $naam ] = array(
+				'label' => $volgorde[ $naam ],
+				'url'   => $item['url'],
+			);
+
+			if ( null === $plek ) {
+				$plek   = count( $rest );
+				$rest[] = null;
+			}
+
+			continue;
+		}
+
+		$rest[] = $item;
+	}
+
+	// Minder dan twee onderdelen: geen kopje nodig.
+	if ( count( $kinderen ) < 2 ) {
+		return $items;
+	}
+
+	$zout = get_page_by_path( 'zoutkamer' );
+
+	if ( ! isset( $kinderen['zoutkamer'] ) && $zout && 'publish' === $zout->post_status ) {
+		$kinderen['zoutkamer'] = array(
+			'label' => $volgorde['zoutkamer'],
+			'url'   => (string) get_permalink( $zout ),
+		);
+	}
+
+	$geordend = array();
+
+	foreach ( array_keys( $volgorde ) as $naam ) {
+		if ( isset( $kinderen[ $naam ] ) ) {
+			$geordend[] = $kinderen[ $naam ];
+		}
+	}
+
+	$rest[ $plek ] = array(
+		'label'    => __( 'Aanbod', 'kombij' ),
+		'url'      => '#',
+		'kinderen' => $geordend,
+	);
+
+	return $rest;
+}
+
+/**
+ * Een kopje met een uitklapmenu eronder.
+ *
+ * @param array $groep Label en kinderen.
+ * @return string
+ */
+function kbj_menu_groep( $groep ) {
+	$nu    = untrailingslashit( kbj_huidige_url() );
+	$sub   = '';
+	$actief = false;
+
+	foreach ( $groep['kinderen'] as $kind ) {
+		$huidig = untrailingslashit( $kind['url'] ) === $nu;
+		$actief = $actief || $huidig;
+
+		$sub .= sprintf(
+			'<li><a href="%1$s"%2$s>%3$s</a></li>',
+			esc_url( $kind['url'] ),
+			$huidig ? ' aria-current="page"' : '',
+			esc_html( $kind['label'] )
+		);
+	}
+
+	return sprintf(
+		'<li class="kbj-menu__groep%1$s"><button class="kbj-menu__kopje" type="button" aria-expanded="false" data-tekst="%2$s"><span>%2$s</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="kbj-menu__sub">%3$s</ul></li>',
+		$actief ? ' is-actief' : '',
+		esc_html( $groep['label'] ),
+		$sub
+	);
 }
 
 /**
@@ -244,7 +357,7 @@ function kbj_icoon_telefoon() {
  * @return string
  */
 function kbj_render_header() {
-	$items   = kbj_menu_items();
+	$items   = kbj_menu_groeperen( kbj_menu_items() );
 	$contact = get_page_by_path( 'contact' );
 
 	$oproep = sprintf(

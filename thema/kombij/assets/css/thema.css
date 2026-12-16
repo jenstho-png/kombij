@@ -9276,3 +9276,203 @@ html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__cta:hover {
 		padding-bottom: 0;
 	}
 }
+
+/* De onzichtbare vette kopie ligt in dezelfde cel als de tekst, zodat het woord precies in het midden staat. */
+@media (min-width: 1200px) {
+	.kbj-menu__lijst a {
+		align-content: center;
+	}
+}
+
+/* --- Het kopje Aanbod met het uitklapmenu. --- */
+.kbj-menu__kopje {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.kbj-menu__kopje svg {
+	transition: transform 0.3s var(--kbj-ease);
+}
+
+.kbj-menu__groep.is-actief > .kbj-menu__kopje {
+	color: var(--kbj-kerk);
+}
+
+@media (min-width: 1200px) {
+	.kbj-menu__groep {
+		position: relative;
+	}
+
+	.kbj-menu__sub {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		left: 50%;
+		z-index: 50;
+		display: grid;
+		gap: 0.15rem;
+		min-width: 230px;
+		margin: 0;
+		padding: 0.6rem;
+		list-style: none;
+		border-radius: 18px;
+		background: var(--kbj-wit);
+		box-shadow: 0 24px 60px -24px rgba(10, 36, 68, 0.45), 0 0 0 1px rgba(10, 36, 68, 0.06);
+		opacity: 0;
+		visibility: hidden;
+		transform: translate(-50%, 8px);
+		transition: opacity 0.25s var(--kbj-ease), transform 0.3s var(--kbj-ease), visibility 0s linear 0.3s;
+	}
+
+	/* Een onzichtbare brug, zodat het menu niet dichtgaat op weg naar beneden. */
+	.kbj-menu__sub::before {
+		content: "";
+		position: absolute;
+		inset: -0.75rem 0 auto;
+		height: 0.75rem;
+	}
+
+	.kbj-menu__groep:hover > .kbj-menu__sub,
+	.kbj-menu__groep:focus-within > .kbj-menu__sub,
+	.kbj-menu__groep.is-open > .kbj-menu__sub {
+		opacity: 1;
+		visibility: visible;
+		transform: translate(-50%, 0);
+		transition: opacity 0.25s var(--kbj-ease), transform 0.3s var(--kbj-ease), visibility 0s;
+	}
+
+	.kbj-menu__groep:hover > .kbj-menu__kopje svg,
+	.kbj-menu__groep.is-open > .kbj-menu__kopje svg {
+		transform: rotate(180deg);
+	}
+
+	.kbj-menu .kbj-menu__sub a,
+	html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__sub a {
+		display: flex !important;
+		min-height: 0;
+		padding: 0.7rem 0.9rem;
+		border-radius: 12px;
+		color: var(--kbj-nacht) !important;
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0;
+		text-transform: none;
+		white-space: nowrap;
+	}
+
+	.kbj-menu .kbj-menu__sub a::after {
+		display: none;
+	}
+
+	.kbj-menu .kbj-menu__sub a:hover,
+	.kbj-menu .kbj-menu__sub a[aria-current="page"] {
+		background: var(--kbj-ijs) !important;
+		color: var(--kbj-kerk) !important;
+	}
+
+	html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__kopje {
+		color: var(--kbj-wit);
+	}
+}
+
+/* Op de telefoon: het kopje klein boven de vier onderdelen, altijd open. */
+@media (max-width: 1199px) {
+	.kbj-menu__groep > .kbj-menu__kopje {
+		min-height: 0;
+		margin: 0.6rem 0 0.2rem;
+		color: var(--kbj-leisteen) !important;
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		pointer-events: none;
+	}
+
+	.kbj-menu__groep > .kbj-menu__kopje svg {
+		display: none;
+	}
+
+	.kbj-menu__sub {
+		margin: 0 0 0.6rem;
+		padding: 0 0 0 0.9rem;
+		list-style: none;
+		border-left: 2px solid var(--kbj-ijs);
+	}
+
+	.kbj-menu .kbj-menu__sub a {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		min-height: 46px;
+		color: var(--kbj-nacht);
+		font-size: clamp(1.15rem, 5vw, 1.4rem);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.kbj-menu .kbj-menu__sub a[aria-current="page"] {
+		color: var(--kbj-kerk);
+	}
+}
+
+/* Telefoonmenu: geen lijntjes tussen de onderdelen van Aanbod. */
+@media (max-width: 1199px) {
+	.kbj-menu .kbj-menu__sub a,
+	.kbj-menu .kbj-menu__sub li {
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+}
+
+/* De onderste regel van de voet in het midden: naam en voorwaarden, en daaronder wie de site maakte. */
+.kbj-footer .kbj-footer__onder {
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.85rem;
+	text-align: center;
+}
+
+.kbj-footer .kbj-colofon {
+	justify-content: center;
+}
+
+/* Op de telefoon weer korte kopjes, zodat je ziet wat waar staat. */
+@media (max-width: 600px) {
+	.kbj-footer .kbj-footer__gegevens h2,
+	.kbj-footer .kbj-footer__nav h2 {
+		display: block !important;
+		margin: 0.5rem 0 0.75rem !important;
+	}
+
+	.kbj-footer .kbj-footer__nav .kbj-footermenu__lijst {
+		display: flex !important;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.kbj-footer .kbj-footer__onder {
+		margin-top: 1.25rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+	}
+}
+
+.kbj-footer .kbj-colofon {
+	align-items: center;
+	line-height: 1.5;
+}
+
+.kbj-footer .kbj-colofon > span {
+	display: inline-flex;
+	align-items: center;
+}

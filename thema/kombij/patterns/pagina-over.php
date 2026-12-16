@@ -10,8 +10,7 @@ echo kbj_kort( array( array( '1868', 'gebouwd, nu een rijksmonument' ), array( '
 
 $verhaal = kbj_kop( 2, 'Waarom KomBij?' )
 	. kbj_p( 'Geen instelling met lange gangen, maar een klein huis waar iedereen elkaar kent. Dat wilden Corrie, Chantal en Edwin maken.' )
-	. kbj_p( 'Toen de Lambertuskerk vrijkwam, zagen ze het voor zich. Edwin verbouwde het gebouw zelf, en de ramen, gewelven en pilaren bleven.' )
-	. kbj_p( 'Hier bent u gewoon uzelf.', 'kbj-nadruk' );
+	. kbj_p( 'Toen de Lambertuskerk vrijkwam, verbouwde Edwin hem zelf. De ramen, gewelven en pilaren bleven.' );
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_kolommen(
@@ -37,10 +36,10 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	kbj_sectiekop( 'Onze waarden', 'Waar wij voor staan', '', false )
 	. kbj_lijst(
 		array(
-			'<strong>Persoonlijke aandacht</strong><span>We kennen iedereen bij naam, en weten wat iemand fijn vindt.</span>',
-			'<strong>Huiselijkheid</strong><span>Samen koffie, samen eten, samen aan tafel. Zoals thuis.</span>',
-			'<strong>Zelf bepalen</strong><span>U bepaalt hoe uw dag eruitziet. Samen met u en uw familie kijken we wat daarbij nodig is.</span>',
-			'<strong>Rust en veiligheid</strong><span>Een vaste dag, vaste gezichten en 24 uur per dag zorg dichtbij.</span>',
+			'<strong>Persoonlijke aandacht</strong><span>We kennen iedereen bij naam.</span>',
+			'<strong>Huiselijkheid</strong><span>Samen aan tafel, zoals thuis.</span>',
+			'<strong>Zelf bepalen</strong><span>U bepaalt hoe uw dag eruitziet.</span>',
+			'<strong>Rust en veiligheid</strong><span>Vaste gezichten en 24 uur per dag zorg.</span>',
 		),
 		'kbj-regelingen kbj-regelingen--vrij'
 	),
@@ -51,8 +50,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 );
 
 $gebouw = kbj_kop( 2, 'De Lambertuskerk' )
-	. kbj_p( 'De kerk aan de Raadhuisdijk werd gebouwd in 1868, in neogotische stijl. Het is een rijksmonument. Ruim 150 jaar kwam het dorp hier samen.' )
-	. kbj_p( 'Boven kwamen lichte kamers, beneden de huiskamer, het atelier en de dagbesteding.' )
+	. kbj_p( 'Gebouwd in 1868 en nu een rijksmonument. Boven kwamen lichte kamers, beneden de huiskamer en de dagbesteding.' )
 	. kbj_knoppen( array( array( 'tekst' => 'Bekijk de geschiedenis', 'url' => '/geschiedenis/' ) ) );
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

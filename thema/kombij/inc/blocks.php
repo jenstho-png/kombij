@@ -173,8 +173,22 @@ function kbj_render_beeld( $attrs ) {
 
 	list( $breedte, $hoogte ) = kbj_foto_maat( $attrs );
 
+	// Een telefoon krijgt de kleine versie (1080 px), een computer de grote.
+	$bronnen = '';
+	$bestand = isset( $attrs['bestand'] ) ? sanitize_file_name( (string) $attrs['bestand'] ) : '';
+	$klein   = '/assets/foto/klein/' . $bestand;
+
+	if ( '' !== $bestand && empty( $attrs['url'] ) && $breedte && file_exists( KBJ_DIR . $klein ) ) {
+		$bronnen = sprintf(
+			' srcset="%1$s 1080w, %2$s %3$dw" sizes="(max-width: 781px) 92vw, 100vw"',
+			esc_url( KBJ_URI . $klein . '?v=' . filemtime( KBJ_DIR . $klein ) ),
+			esc_url( $url ),
+			$breedte
+		);
+	}
+
 	return sprintf(
-		'<figure %1$s><div class="kbj-beeld__kader" style="aspect-ratio:%2$s"><img src="%3$s" alt="%4$s"%5$s style="object-position:%6$s"%7$s decoding="async"></div>%8$s</figure>',
+		'<figure %1$s><div class="kbj-beeld__kader" style="aspect-ratio:%2$s"><img src="%3$s"%9$s alt="%4$s"%5$s style="object-position:%6$s"%7$s decoding="async"></div>%8$s</figure>',
 		get_block_wrapper_attributes( array( 'class' => $klassen ) ),
 		esc_attr( $verhouding ),
 		esc_url( $url ),
@@ -182,7 +196,8 @@ function kbj_render_beeld( $attrs ) {
 		$breedte ? sprintf( ' width="%d" height="%d"', $breedte, $hoogte ) : '',
 		esc_attr( $positie ),
 		$eerst ? ' fetchpriority="high"' : ' loading="lazy"',
-		'' !== $onder ? '<figcaption class="kbj-beeld__onder">' . esc_html( $onder ) . '</figcaption>' : ''
+		'' !== $onder ? '<figcaption class="kbj-beeld__onder">' . esc_html( $onder ) . '</figcaption>' : '',
+		$bronnen
 	);
 }
 

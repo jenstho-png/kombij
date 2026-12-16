@@ -52,6 +52,33 @@
 		document.fonts.ready.then( kophoogte );
 	}
 
+	// Het kopje Aanbod: openen en sluiten met klikken, Escape of ernaast klikken.
+	Array.prototype.forEach.call( menu.querySelectorAll( '.kbj-menu__groep' ), function ( groep ) {
+		var kopje = groep.querySelector( '.kbj-menu__kopje' );
+
+		function open( ja ) {
+			groep.classList.toggle( 'is-open', ja );
+			kopje.setAttribute( 'aria-expanded', ja ? 'true' : 'false' );
+		}
+
+		kopje.addEventListener( 'click', function () {
+			open( ! groep.classList.contains( 'is-open' ) );
+		} );
+
+		document.addEventListener( 'click', function ( e ) {
+			if ( ! groep.contains( e.target ) ) {
+				open( false );
+			}
+		} );
+
+		groep.addEventListener( 'keydown', function ( e ) {
+			if ( 'Escape' === e.key ) {
+				open( false );
+				kopje.focus();
+			}
+		} );
+	} );
+
 	if ( ! knop || ! paneel ) {
 		return;
 	}
