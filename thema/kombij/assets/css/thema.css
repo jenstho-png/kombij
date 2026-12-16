@@ -9476,3 +9476,47 @@ html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__cta:hover {
 	display: inline-flex;
 	align-items: center;
 }
+
+/* ================================================================
+ * Nergens onderstreepte links: herkenbaar aan kleur en een iets vettere letter.
+ * ================================================================ */
+a,
+a:hover,
+a:focus,
+.kbj-footer a:hover,
+.kbj-gegevens__item:hover span:last-child,
+.kbj-colofon__link:hover,
+.kbj-footer .kbj-gegevens a:hover,
+.kbj-footermenu__lijst a:hover {
+	text-decoration: none !important;
+}
+
+/* Een link in lopende tekst: kerkblauw en halfvet, bij aanwijzen nachtblauw met een zachte achtergrond. */
+:where(p, li, figcaption, dd, td) > a:not([class]) {
+	color: var(--kbj-kerk);
+	font-weight: 600;
+	border-radius: 4px;
+	transition: color var(--kbj-duur) var(--kbj-ease), background-color var(--kbj-duur) var(--kbj-ease);
+}
+
+:where(p, li, figcaption, dd, td) > a:not([class]):hover {
+	color: var(--kbj-nacht);
+	background: var(--kbj-ijs);
+}
+
+/* Op een donker vlak een lichte link. */
+:where(.has-nachtblauw-background-color, .kbj-paneel, .kbj-footer, .kbj-slot, .kbj-hl-band, .kbj-hl-vlak) :where(p, li, figcaption) > a:not([class]) {
+	color: var(--kbj-glas);
+}
+
+:where(.has-nachtblauw-background-color, .kbj-paneel, .kbj-footer, .kbj-slot, .kbj-hl-band, .kbj-hl-vlak) :where(p, li, figcaption) > a:not([class]):hover {
+	color: var(--kbj-wit);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+/* Toetsenbord: altijd een duidelijke rand, nu de streep weg is. */
+a:focus-visible {
+	outline: 3px solid var(--kbj-zee);
+	outline-offset: 2px;
+	border-radius: 4px;
+}

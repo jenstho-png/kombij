@@ -122,7 +122,7 @@
 			},
 			"link": {
 				"color": { "text": "var(--wp--preset--color--kerkblauw)" },
-				"typography": { "textDecoration": "underline" },
+				"typography": { "textDecoration": "none", "fontWeight": "600" },
 				":hover": { "typography": { "textDecoration": "none" } }
 			},
 			"button": {
