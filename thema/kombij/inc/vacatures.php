@@ -30,9 +30,14 @@ const KBJ_VACATURE = 'vacature';
  */
 function kbj_vacature_velden() {
 	return array(
+		'plaats'        => array(
+			'label' => 'Plaats',
+			'hulp'  => 'Komt als label met een pinnetje op de vacature. Leeg laten is Maasbommel (de plaats uit de gegevens).',
+			'type'  => 'text',
+		),
 		'uren'          => array(
 			'label' => 'Uren per week',
-			'hulp'  => 'Bijvoorbeeld: 24 tot 32 uur per week.',
+			'hulp'  => 'Komt als label op de vacature. Bijvoorbeeld: 24 tot 32 uur per week, of: in overleg.',
 			'type'  => 'text',
 		),
 		'dienstverband' => array(
@@ -54,12 +59,12 @@ function kbj_vacature_velden() {
 		),
 		'salaris'       => array(
 			'label' => 'Salaris',
-			'hulp'  => 'Bijvoorbeeld: CAO VVT, FWG 35. Een bedrag of schaal trekt meer reacties dan "marktconform".',
+			'hulp'  => 'Komt als label op de vacature. Bijvoorbeeld: CAO VVT, FWG 35. Een bedrag of schaal trekt meer reacties dan "marktconform".',
 			'type'  => 'text',
 		),
 		'diensten'      => array(
 			'label' => 'Diensten',
-			'hulp'  => 'Bijvoorbeeld: wisselende diensten, dag, avond en nacht.',
+			'hulp'  => 'Komt als label op de vacature. Kort houden, bijvoorbeeld: dag, avond en nacht.',
 			'type'  => 'text',
 		),
 		'intro'         => array(
@@ -391,19 +396,15 @@ function kbj_render_vacatures( $attrs ) {
 	$html = '';
 
 	foreach ( $vacatures as $vacature ) {
-		$kenmerken = array_filter(
-			array(
-				kbj_vacature_veld( $vacature->ID, 'uren' ),
-				kbj_vacature_veld( $vacature->ID, 'opleiding' ),
-			)
-		);
+		// Als een echte vacature: functie, de feiten als labels met een icoontje, een korte zin en de knop.
+		$labels = kbj_vacature_labels( $vacature->ID );
 
 		$html .= sprintf(
 			'<li><a class="kbj-vacatures__link" href="%1$s"><strong>%2$s</strong>%3$s<span class="kbj-vacatures__tekst">%4$s</span><span class="kbj-vacatures__verder">Bekijk de vacature</span></a></li>',
 			esc_url( get_permalink( $vacature ) ),
 			esc_html( get_the_title( $vacature ) ),
-			$kenmerken ? '<em>' . esc_html( implode( ' · ', $kenmerken ) ) . '</em>' : '',
-			esc_html( kbj_inkorten( kbj_vacature_veld( $vacature->ID, 'intro' ), 150 ) )
+			'' !== $labels ? '<span class="kbj-vacatures__labels">' . $labels . '</span>' : '',
+			esc_html( kbj_inkorten( kbj_vacature_veld( $vacature->ID, 'intro' ), 120 ) )
 		);
 	}
 
@@ -412,6 +413,49 @@ function kbj_render_vacatures( $attrs ) {
 		get_block_wrapper_attributes( array( 'class' => 'kbj-vacatures' ) ),
 		$html
 	);
+}
+
+/**
+ * De labels van een vacature: plaats, uren, diensten en salaris, elk met een icoon.
+ *
+ * Wat de eigenaren bij een vacature invullen, komt hier vanzelf in. Een leeg
+ * veld geeft geen label; een lege plaats wordt de plaats uit de gegevens.
+ *
+ * @param int $id De vacature.
+ * @return string
+ */
+function kbj_vacature_labels( $id ) {
+	$iconen = array(
+		'plaats'   => '<path d="M12 21.5s-7-6.2-7-11.8a7 7 0 0 1 14 0c0 5.6-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>',
+		'uren'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+		'diensten' => '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+		'salaris'  => '<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5M4 10.5h9M4 13.5h9"/>',
+	);
+
+	$plaats = kbj_vacature_veld( $id, 'plaats' );
+	$waarden = array(
+		'plaats'   => '' !== $plaats ? $plaats : kbj_optie( 'plaats', 'Maasbommel' ),
+		'uren'     => kbj_vacature_veld( $id, 'uren' ),
+		'diensten' => kbj_vacature_veld( $id, 'diensten' ),
+		'salaris'  => kbj_vacature_veld( $id, 'salaris' ),
+	);
+
+	$html = '';
+
+	foreach ( $waarden as $sleutel => $waarde ) {
+		if ( '' === trim( (string) $waarde ) ) {
+			continue;
+		}
+
+		$html .= sprintf(
+			'<span class="kbj-vacatures__label kbj-vacatures__label--%1$s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>%3$s</span>',
+			esc_attr( $sleutel ),
+			$iconen[ $sleutel ],
+			esc_html( $waarde )
+		);
+	}
+
+	return $html;
 }
 
 /**
@@ -597,7 +641,7 @@ function kbj_installatie_vacatures() {
 				'uren'      => '24 tot 32 uur per week',
 				'opleiding' => 'Afgeronde opleiding Verzorgende IG',
 				'salaris'   => 'CAO VVT',
-				'diensten'  => 'Wisselende diensten: dag, avond en nacht',
+				'diensten'  => 'Dag, avond en nacht',
 				'intro'     => 'Als Verzorgende IG ondersteun je onze bewoners en gasten bij hun dagelijkse zorg en welzijn. Je kent hun wensen, signaleert veranderingen en zorgt samen met je collega’s voor een fijne dag.',
 				'taken'     => "Verpleegtechnische handelingen uitvoeren waarvoor je bevoegd bent\nZorgplannen opstellen, uitvoeren en evalueren\nBewoners begeleiden in hun dagelijks leven\nVeranderingen in de gezondheid signaleren\nContact houden met familie en andere zorgverleners\nWerken aan een veilige en gezellige leefomgeving",
 				'eisen'     => "Een afgeronde opleiding Verzorgende IG\nErvaring met het toedienen van medicatie\nAffiniteit met ouderenzorg",
@@ -624,7 +668,7 @@ function kbj_installatie_vacatures() {
 				'uren'      => 'Vanaf 24 uur per week',
 				'opleiding' => 'Afgeronde opleiding Helpende Zorg en Welzijn Plus',
 				'salaris'   => 'CAO VVT, FWG 30',
-				'diensten'  => 'Wisselende diensten: dag, avond en nacht',
+				'diensten'  => 'Dag, avond en nacht',
 				'intro'     => 'Als Helpende Plus ondersteun je bewoners bij hun dagelijkse zorg: verzorgen, aankleden en medicatie. Je helpt je collega’s en zorgt mee voor een fijne dag en een huiselijke sfeer.',
 				'taken'     => "Bewoners helpen bij verzorging en aankleden\nMedicatie toedienen\nCollega’s ondersteunen bij verzorgende taken\nSignaleren wanneer iemand extra zorg nodig heeft\nMeedenken over een fijne invulling van de dag",
 				'eisen'     => "Een afgeronde opleiding Helpende Zorg en Welzijn Plus\nErvaring met het toedienen van medicatie",

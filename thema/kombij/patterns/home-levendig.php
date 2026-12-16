@@ -121,6 +121,5 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	array( 'klasse' => 'kbj-hl kbj-hl-familiesectie', 'boven' => '60', 'onder' => '60' )
 );
 ?>
-<!-- wp:kbj/vacaturestrook {"vorm":"sectie"} /-->
 <!-- wp:pattern {"slug":"kombij/vragen"} /-->
 <!-- wp:pattern {"slug":"kombij/slot"} /-->

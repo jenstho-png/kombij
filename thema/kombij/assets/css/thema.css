@@ -8971,3 +8971,308 @@ body.home .kbj-hl-open::after {
 	margin-left: 0 !important;
 	margin-right: 0 !important;
 }
+
+/* ================================================================
+ * Versie 1.8.23: voet met icoontjes, vacatures als vacature, blauwe balk.
+ * ================================================================ */
+
+/* --- Een fotoband en het donkere vlak eronder sluiten op elkaar aan. --- */
+html body .wp-site-blocks main .wp-block-post-content > .wp-block-group.kbj-hl.kbj-sectie:has(+ .kbj-paneel),
+html body .wp-site-blocks main .wp-block-post-content > .wp-block-group.kbj-hl.kbj-sectie:has(+ .has-nachtblauw-background-color) {
+	margin-bottom: 0 !important;
+}
+
+html body .wp-site-blocks main .wp-block-post-content > .wp-block-group.kbj-hl.kbj-sectie + .wp-block-group.kbj-paneel,
+html body .wp-site-blocks main .wp-block-post-content > .wp-block-group.kbj-hl.kbj-sectie + .wp-block-group.has-nachtblauw-background-color {
+	margin-top: 0 !important;
+}
+
+/* --- Startpagina: na het scrollen een blauwe, doorschijnende balk. --- */
+html:not(.kbj-menu-open) body.home .kbj-header.is-gescrold {
+	background: rgba(10, 36, 68, 0.82);
+	border-bottom-color: rgba(176, 225, 241, 0.14);
+	-webkit-backdrop-filter: saturate(1.3) blur(14px);
+	backdrop-filter: saturate(1.3) blur(14px);
+	box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__lijst a,
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__lijst a:hover,
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__lijst a[aria-current="page"] {
+	color: var(--kbj-wit);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-logo__woord,
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-logo__woord path {
+	fill: var(--kbj-wit);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__bel-icoon,
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__rechts .kbj-menu__bel {
+	color: var(--kbj-wit);
+	background: rgba(255, 255, 255, 0.1);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__cta,
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__knop {
+	background: var(--kbj-wit);
+	color: var(--kbj-nacht);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header .kbj-menu__cta:hover {
+	background: var(--kbj-glas, #b0e1f1);
+}
+
+/* --- Contactgegevens met icoontjes (voet en contactpagina). --- */
+.kbj-gegevens__regels {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kbj-gegevens__item {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.7rem;
+	color: inherit;
+	text-decoration: none;
+	line-height: 1.45;
+}
+
+.kbj-gegevens__item:hover span:last-child {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.kbj-gegevens__icoon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 34px;
+	width: 34px;
+	height: 34px;
+	margin-top: -0.3rem;
+	border-radius: 50%;
+	background: var(--kbj-ijs);
+	color: var(--kbj-kerk);
+}
+
+.kbj-gegevens__icoon svg {
+	width: 17px;
+	height: 17px;
+}
+
+.kbj-footer .kbj-gegevens__icoon {
+	background: rgba(176, 225, 241, 0.12);
+	color: var(--kbj-glas, #b0e1f1);
+}
+
+.kbj-footer .kbj-gegevens__item {
+	color: rgba(255, 255, 255, 0.9);
+	font-weight: 500;
+}
+
+.kbj-gegevens__sociaal {
+	margin-top: 1.1rem !important;
+}
+
+/* --- De openingstijden in de voet: label en tijd netjes onder elkaar. --- */
+.kbj-footer__uren {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.45;
+}
+
+.kbj-footer__uren strong {
+	display: block;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+/* --- De onderste regel: klein, rustig, zonder puntjes. --- */
+.kbj-colofon {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1.5rem;
+	margin: 0;
+	font-size: 0.8rem !important;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+.kbj-footer .kbj-colofon a,
+.kbj-colofon__link {
+	color: rgba(255, 255, 255, 0.7) !important;
+	font-size: 0.8rem !important;
+	text-decoration: none;
+}
+
+.kbj-colofon__link:hover {
+	color: var(--kbj-wit) !important;
+	text-decoration: underline;
+}
+
+.kbj-footer__onder {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	font-size: 0.8rem;
+}
+
+.kbj-footer__onder .kbj-credit,
+.kbj-footer__onder .kbj-credit * {
+	font-size: 0.75rem !important;
+}
+
+@media (max-width: 781px) {
+	.kbj-footer__onder {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.kbj-footer__gegevens,
+	.kbj-footer__tijden {
+		grid-column: 1 / -1;
+	}
+}
+
+/* --- Vacatures: kaarten die er als vacature uitzien. --- */
+.kbj-vacatures {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important;
+	gap: 1rem !important;
+	margin: 1.5rem 0 1.25rem !important;
+	padding: 0 !important;
+	overflow: visible !important;
+	list-style: none;
+}
+
+.kbj-vacatures > li {
+	width: auto !important;
+	min-width: 0 !important;
+}
+
+.kbj-vacatures .kbj-vacatures__link {
+	display: flex !important;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.6rem;
+	height: 100%;
+	padding: 1.5rem !important;
+	border: 1px solid var(--kbj-lijn) !important;
+	border-radius: 22px !important;
+	background: var(--kbj-wit) !important;
+	box-shadow: 0 24px 48px -36px rgba(10, 36, 68, 0.45);
+	color: var(--kbj-nacht);
+	text-decoration: none;
+	transition: transform 0.35s var(--kbj-ease), box-shadow 0.35s var(--kbj-ease), border-color 0.35s var(--kbj-ease);
+}
+
+.kbj-vacatures .kbj-vacatures__link:hover {
+	transform: translateY(-3px);
+	border-color: var(--kbj-zee) !important;
+	box-shadow: 0 30px 60px -34px rgba(10, 36, 68, 0.5);
+}
+
+.kbj-vacatures__soort {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--kbj-zee-donker, #3b8c96);
+}
+
+.kbj-vacatures .kbj-vacatures__link strong {
+	font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem) !important;
+	line-height: 1.15;
+	color: var(--kbj-nacht) !important;
+}
+
+.kbj-vacatures__labels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.kbj-vacatures__label {
+	padding: 0.3rem 0.7rem;
+	border-radius: 999px;
+	background: var(--kbj-ijs);
+	color: var(--kbj-kerk);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.kbj-vacatures .kbj-vacatures__tekst {
+	font-size: 0.95rem !important;
+	line-height: 1.55;
+	color: var(--kbj-leisteen) !important;
+}
+
+.kbj-vacatures .kbj-vacatures__verder {
+	margin-top: auto;
+	padding: 0.65rem 1.15rem;
+	border-radius: 999px;
+	background: var(--kbj-kerk);
+	color: var(--kbj-wit) !important;
+	font-weight: 600;
+	font-size: 0.95rem;
+	transition: background-color 0.3s var(--kbj-ease);
+}
+
+.kbj-vacatures .kbj-vacatures__link:hover .kbj-vacatures__verder {
+	background: var(--kbj-nacht);
+}
+
+/* De voet op een groot scherm: vier kolommen die bij hun inhoud passen. */
+@media (min-width: 1000px) {
+	.kbj-footer .kbj-footer__boven {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.25fr);
+		gap: 2.5rem;
+		align-items: start;
+	}
+}
+
+.kbj-footer .kbj-gegevens__item span:last-child {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+/* Vacatures: twee naast elkaar op een groot scherm, zo komt er nooit een eenzame kaart. */
+@media (min-width: 782px) {
+	.kbj-vacatures {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+.kbj-vacatures__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.kbj-vacatures__label svg {
+	flex: none;
+	opacity: 0.85;
+}
+
+.kbj-vacatures__label--plaats {
+	background: var(--kbj-kerk);
+	color: var(--kbj-wit);
+}
+
+@media (max-width: 600px) {
+	.kbj-footer .kbj-footer__boven {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+}

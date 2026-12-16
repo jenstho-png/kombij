@@ -9,7 +9,7 @@
 $mail = '<a href="mailto:werkenbij@kombijmaasbommel.nl">werkenbij@kombijmaasbommel.nl</a>';
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	kbj_sectiekop( 'Vacatures', 'Wij zoeken collega’s', 'In een klein team werk je dicht bij de mensen voor wie je zorgt. Je kent hun verhaal, en zij kennen jou.', false )
+	kbj_sectiekop( 'Vacatures', 'Openstaande vacatures', 'In een klein team werk je dicht bij de mensen voor wie je zorgt.', false )
 	. '<!-- wp:kbj/vacatures /-->' . "\n"
 	. kbj_p( 'Staat jouw functie er niet bij? Een open sollicitatie is altijd welkom via ' . $mail . '.' ),
 	array( 'klasse' => 'kbj-reveal' )

@@ -338,22 +338,35 @@ function kbj_render_video_facade( $attrs ) {
 function kbj_render_contactgegevens( $attrs ) {
 	$regels = array();
 
-	$email = kbj_optie( 'email' );
-
-	if ( '' !== $email ) {
-		$regels[] = sprintf(
-			'<a href="mailto:%1$s">%1$s</a>',
-			esc_attr( $email )
+	// Elke regel met een eigen icoon: telefoon, e-mail en adres.
+	$icoon = function ( $soort ) {
+		$paden = array(
+			'tel'   => '<path d="M21.5 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4.2 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L7.6 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/>',
+			'mail'  => '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+			'adres' => '<path d="M12 21.5s-7-6.2-7-11.8a7 7 0 0 1 14 0c0 5.6-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>',
 		);
-	}
+
+		return '<span class="kbj-gegevens__icoon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">' . $paden[ $soort ] . '</svg></span>';
+	};
 
 	$telefoon = kbj_optie( 'telefoon' );
 
 	if ( '' !== $telefoon ) {
 		$regels[] = sprintf(
-			'<a href="tel:%s">%s</a>',
+			'<li><a class="kbj-gegevens__item" href="tel:%1$s">%2$s<span>%3$s</span></a></li>',
 			esc_attr( preg_replace( '/[^\d+]/', '', $telefoon ) ),
+			$icoon( 'tel' ),
 			esc_html( $telefoon )
+		);
+	}
+
+	$email = kbj_optie( 'email' );
+
+	if ( '' !== $email ) {
+		$regels[] = sprintf(
+			'<li><a class="kbj-gegevens__item" href="mailto:%1$s">%2$s<span>%1$s</span></a></li>',
+			esc_attr( $email ),
+			$icoon( 'mail' )
 		);
 	}
 
@@ -361,9 +374,15 @@ function kbj_render_contactgegevens( $attrs ) {
 	$plaats = trim( kbj_optie( 'postcode' ) . ' ' . kbj_optie( 'plaats' ) );
 
 	if ( '' !== $straat ) {
-		$regels[] = '<span class="kbj-gegevens__adres">' . esc_html( $straat ) . '<br>' . esc_html( $plaats ) . '</span>';
+		$regels[] = sprintf(
+			'<li><a class="kbj-gegevens__item kbj-gegevens__adres" href="%1$s" target="_blank" rel="noopener">%2$s<span>%3$s<br>%4$s</span></a></li>',
+			esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $straat . ' ' . $plaats ) ),
+			$icoon( 'adres' ),
+			esc_html( $straat ),
+			esc_html( $plaats )
+		);
 	} elseif ( '' !== kbj_optie( 'plaats' ) ) {
-		$regels[] = esc_html( kbj_optie( 'plaats' ) );
+		$regels[] = '<li><span class="kbj-gegevens__item">' . $icoon( 'adres' ) . '<span>' . esc_html( kbj_optie( 'plaats' ) ) . '</span></span></li>';
 	}
 
 	$sociaal = array();
@@ -392,7 +411,7 @@ function kbj_render_contactgegevens( $attrs ) {
 	return sprintf(
 		'<div %1$s>%2$s%3$s</div>',
 		get_block_wrapper_attributes( array( 'class' => 'kbj-gegevens' ) ),
-		$regels ? '<p class="kbj-gegevens__regels">' . implode( '<br>', $regels ) . '</p>' : '',
+		$regels ? '<ul class="kbj-gegevens__regels">' . implode( '', $regels ) . '</ul>' : '',
 		$sociaal ? '<p class="kbj-gegevens__sociaal">' . implode( '', $sociaal ) . '</p>' : ''
 	);
 }
@@ -420,13 +439,13 @@ function kbj_render_footermenu( $attrs ) {
 
 		$label = ! empty( $pagina['voet'] ) ? $pagina['voet'] : $pagina['titel'];
 
-		// Staan er vacatures open, dan zie je dat al in de voet.
+		// Staan er vacatures open, dan heet de link zo, met het aantal erbij.
 		if ( 'werken-bij' === $pagina['slug'] && function_exists( 'kbj_vacatures_open' ) ) {
 			$aantal = count( kbj_vacatures_open() );
 
 			if ( $aantal ) {
 				/* translators: %d: aantal open vacatures. */
-				$label .= ' ' . sprintf( '(%d)', $aantal );
+				$label = sprintf( __( 'Vacatures (%d)', 'kombij' ), $aantal );
 			}
 		}
 
@@ -436,9 +455,11 @@ function kbj_render_footermenu( $attrs ) {
 		);
 	}
 
+	// De privacypagina is hier de pagina Voorwaarden; die staat al in de onderste regel.
 	$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+	$dubbel  = get_page_by_path( 'voorwaarden' );
 
-	if ( $privacy && 'publish' === get_post_status( $privacy ) ) {
+	if ( $privacy && 'publish' === get_post_status( $privacy ) && ( ! $dubbel || $dubbel->ID !== $privacy ) ) {
 		$items[] = array(
 			'label' => get_the_title( $privacy ),
 			'url'   => (string) get_permalink( $privacy ),
@@ -503,7 +524,7 @@ function kbj_render_colofon( $attrs ) {
 	return sprintf(
 		'<p %1$s>%2$s</p>',
 		get_block_wrapper_attributes( array( 'class' => 'kbj-colofon' ) ),
-		implode( '<span aria-hidden="true"> &middot; </span>', $delen )
+		'<span>' . implode( '</span><span>', $delen ) . '</span>'
 	);
 }
 
