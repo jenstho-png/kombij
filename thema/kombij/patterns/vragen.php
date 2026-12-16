@@ -7,7 +7,7 @@
  */
 
 echo kbj_vragenblok( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	'Vragen die we vaak horen',
+	'Vragen die we vaak krijgen',
 	array(
 		array( 'Wat is het verschil tussen wonen, logeren en dagbesteding?', 'Bij wonen verhuist u naar KomBij en krijgt u 24 uur per dag zorg. Bij logeren verblijft u een periode bij ons, zodat uw mantelzorger even rust heeft. Bij dagbesteding komt u overdag en gaat u aan het eind van de middag weer naar huis.' ),
 		array( 'Heb ik een indicatie nodig?', 'Voor wonen heeft u een WLZ-indicatie of een PGB nodig. Voor logeren en dagbesteding kan dat ook een WMO-indicatie zijn. Zonder indicatie kunt u ook particulier bij ons terecht. We helpen u graag met de aanvraag.' ),

@@ -125,11 +125,6 @@ function kbj_optie_velden_los() {
 			'hulp'  => '',
 			'type'  => 'textarea',
 		),
-		'afsluiter_bellen'   => array(
-			'label' => __( 'Afsluiter onderaan: regel over bellen', 'kombij' ),
-			'hulp'  => __( 'Het telefoonnummer komt er vanzelf achter.', 'kombij' ),
-			'type'  => 'text',
-		),
 		'werken_kop'         => array(
 			'label' => __( 'Vacatures: kop', 'kombij' ),
 			'hulp'  => __( 'Staat op de home en boven de voet, zolang er vacatures open staan.', 'kombij' ),
@@ -1222,7 +1217,7 @@ function kbj_optie_velden( $alleen = array() ) {
 		'tijden'    => array( __( 'Openingstijden dagbesteding', 'kombij' ), array( 'dagbesteding_open', 'dagbesteding_tijd' ) ),
 		'plek'      => array( __( 'Plek vrij of wachtlijst', 'kombij' ), array( 'plek_wonen', 'plek_logeren', 'plek_dagbesteding' ) ),
 		'melding'   => array( __( 'Melding rechtsonder', 'kombij' ), array( 'melding_aan', 'melding_titel', 'melding_tekst', 'melding_knop', 'melding_link', 'melding_seconden' ) ),
-		'teksten'   => array( __( 'Teksten op elke pagina', 'kombij' ), array( 'knop_rondleiding', 'knop_bellen', 'afsluiter_kop', 'afsluiter_tekst', 'afsluiter_bellen', 'werken_kop', 'werken_tekst', 'werken_mail', 'vacature_over', 'vacature_foto_url' ) ),
+		'teksten'   => array( __( 'Teksten op elke pagina', 'kombij' ), array( 'knop_rondleiding', 'knop_bellen', 'afsluiter_kop', 'afsluiter_tekst', 'werken_kop', 'werken_tekst', 'werken_mail', 'vacature_over', 'vacature_foto_url' ) ),
 		'zoutkamer' => array( __( 'Zoutkamer', 'kombij' ), array( 'zoutkamer_site', 'zoutkamer_link' ) ),
 		'404'       => array( __( 'Pagina niet gevonden', 'kombij' ), array( 'nietgevonden_kop', 'nietgevonden_tekst' ) ),
 		'online'    => array( __( 'Sociale media en reviews', 'kombij' ), array( 'instagram', 'facebook', 'linkedin', 'youtube', 'review' ) ),

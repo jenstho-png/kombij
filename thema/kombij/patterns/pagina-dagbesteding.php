@@ -62,8 +62,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 $voor_wie = kbj_kop( 2, 'Voor wie is de dagbesteding?' )
 	. kbj_p( 'Voor ouderen die nog thuis wonen. Iedereen komt met een eigen reden:' )
 	. kbj_lijst( array( 'U komt moeilijk de deur uit of voelt zich eenzaam', 'U wordt wat vergeetachtig', 'Als aanvulling op de zorg van familie of thuiszorg' ), 'kbj-lijst' )
-	. kbj_kop( 3, 'Wie begeleidt u?' )
-	. kbj_p( 'Activiteitenbegeleiders, verzorgenden en verpleegkundigen. Zij werken samen met vrijwilligers en stagiaires.' );
+	. kbj_p( 'U wordt begeleid door activiteitenbegeleiders en verzorgenden, samen met vrijwilligers.' );
 
 $tijden = kbj_kader(
 	kbj_kop( 3, 'Dagen en tijden' )

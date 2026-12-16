@@ -16,7 +16,7 @@ $foto = function ( $bestand, $alt, $klasse = '', $positie = '50% 50%', $verhoudi
 
 // 1. De opening: een grote foto met een laag kerkblauw, en de kop met het licht van het glas erin.
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	$foto( 'shoot-kerk-glas.webp', 'De gewelven en de hoge ramen van glas-in-lood in het gebouw van KomBij', 'kbj-hl-tint kbj-hl-tint--nacht kbj-hl-open__achter', '50% 50%', '16/9' )
+	$foto( 'drone-schip-glas.webp', 'Het schip van de kerk met de hoge ramen van glas-in-lood, de tussenverdieping met kamers en beneden de huiskamer', 'kbj-hl-tint kbj-hl-tint--nacht kbj-hl-open__achter', '50% 40%', '16/9' )
 	. kbj_groep(
 		kbj_kop( 1, 'Een <span class="kbj-glanstekst">warm huis,</span> voor als het thuis niet meer gaat.', 'kbj-schuif' )
 		. kbj_p( 'Wonen, logeren en dagbesteding met zorg in een monumentaal gebouw in Maasbommel. Klein, huiselijk en dichtbij.', 'kbj-intro' )

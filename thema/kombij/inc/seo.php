@@ -413,7 +413,9 @@ function kbj_jsonld_bedrijf() {
 	$telefoon = kbj_optie( 'telefoon' );
 
 	if ( '' !== $telefoon ) {
-		$knoop['telephone'] = $telefoon;
+		// Internationaal, zodat zoekmachines en kaarten het nummer zeker goed lezen: 06 12 34 56 78 wordt +31612345678.
+		$cijfers            = preg_replace( '/\D/', '', $telefoon );
+		$knoop['telephone'] = ( 0 === strpos( $cijfers, '0' ) && 10 === strlen( $cijfers ) ) ? '+31' . substr( $cijfers, 1 ) : $telefoon;
 	}
 
 	if ( '' !== $plaats ) {
@@ -905,9 +907,10 @@ function kbj_llms_feiten() {
 	return array(
 		'KomBij Maasbommel biedt wonen met zorg, logeren met zorg (respijtzorg) en dagbesteding voor ouderen en volwassenen met een zorgvraag, onder meer bij dementie.',
 		'Gevestigd in een monumentaal gebouw uit 1868, de voormalige Lambertuskerk (rijksmonument), aan de Raadhuisdijk 44 in Maasbommel, gemeente West Maas en Waal, Gelderland.',
-		'Wonen: 6 plekken voor bewoners met een WLZ-indicatie, eigen zit-slaapkamer, 24 uur per dag zorg en toezicht. Woonkosten vanaf € 985 per maand, inclusief servicekosten en exclusief zorg. Via WLZ of PGB.',
+		'Wonen: 6 plekken voor bewoners met een WLZ-indicatie of PGB, eigen zit-slaapkamer, 24 uur per dag zorg en toezicht. Woonkosten vanaf € 985 per maand, inclusief servicekosten en exclusief zorg. Via WLZ of PGB.',
 		'Logeren: minimaal 2 nachten, de dagen in overleg. Te betalen via WLZ, WMO, PGB (tot 156 etmalen per jaar) of particulier.',
-		'Dagbesteding: maandag tot en met vrijdag van 10:30 tot 16:30, minimaal 2 dagen per week, via WMO, WLZ of particulier.',
+		'Dagbesteding: maandag tot en met vrijdag van 10:30 tot 16:30, minimaal 2 dagen per week, via WMO, WLZ, PGB of particulier.',
+		'Zoutkamer: twee zoutkamers met wanden van zoutsteen, voor 8 en voor 4 personen. Open maandag tot en met vrijdag vanaf 9:00, de laatste sessie start om 17:00. Een sessie duurt 50 minuten, voor kinderen 35 minuten. Een losse sessie kost € 25. Reserveren via zoutkamermaasbommel.nl.',
 		'Opgericht door Corrie Roelofsen, haar dochter Chantal en schoonzoon Edwin. Een familiebedrijf, zonder religieuze grondslag: iedereen is welkom.',
 		'Rondleiding of kennismaking op afspraak, telefonisch of per e-mail.',
 	);

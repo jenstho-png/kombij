@@ -50,26 +50,12 @@ echo kbj_beeldband( 'shoot-terras.webp', 'U hoeft het niet alleen uit te zoeken.
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_sectiekop( 'Per onderdeel', 'Wat geldt voor wonen, logeren en dagbesteding?', '', false )
-	. $aanbod,
+	. $aanbod
+	. kbj_p( 'Vindt u het ingewikkeld? Dat is het ook. Bel ons gerust op <a href="' . esc_attr( kbj_tel_url() ) . '">' . esc_html( kbj_tel_tekst() ) . '</a>, dan lopen we het samen met u door.', 'kbj-nadruk' ),
 	array(
 		'achtergrond' => 'ijs',
 		'klasse'      => 'kbj-reveal',
 	)
-);
-
-echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	kbj_sectiekop( 'Een indicatie aanvragen', 'Hoe vraagt u een indicatie aan?', '', false )
-	. kbj_lijst(
-		array(
-			'<strong>WLZ via het CIZ</strong><span>Heeft u blijvend 24 uur per dag zorg of toezicht nodig? Dan vraagt u een WLZ-indicatie aan bij het CIZ.</span>',
-			'<strong>WMO via de gemeente</strong><span>Woont u thuis en zoekt u dagbesteding of logeeropvang? Neem dan contact op met het WMO-loket van uw gemeente.</span>',
-			'<strong>De eigen bijdrage</strong><span>Bij de WLZ en de WMO betaalt u een eigen bijdrage aan het CAK. Op cak.nl rekent u uit hoeveel.</span>',
-		),
-		'kbj-stappen',
-		true
-	)
-	. kbj_p( 'Vindt u het ingewikkeld? Dat is het ook. Bel ons gerust op <a href="' . esc_attr( kbj_tel_url() ) . '">' . esc_html( kbj_tel_tekst() ) . '</a>, dan lopen we het samen met u door.', 'kbj-nadruk' ),
-	array( 'klasse' => 'kbj-reveal' )
 );
 
 echo kbj_vragenblok( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

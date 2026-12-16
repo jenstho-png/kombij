@@ -237,11 +237,10 @@ function kbj_render_paginakop( $attrs ) {
 
 	if ( $knop ) {
 		$acties = sprintf(
-			'<div class="kbj-acties"><a class="kbj-knop" href="%1$s">%2$s</a><a class="kbj-knop kbj-knop--rand" href="%3$s">%4$s</a></div>',
+			// Een knop is genoeg: bellen staat al in de balk bovenaan.
+			'<div class="kbj-acties"><a class="kbj-knop" href="%1$s">%2$s</a></div>',
 			esc_url( $contact ? get_permalink( $contact ) : home_url( '/contact/' ) ),
-			esc_html( kbj_tekst( 'knop_rondleiding' ) ),
-			esc_attr( kbj_tel_url() ),
-			esc_html( kbj_tekst( 'knop_bellen' ) )
+			esc_html( kbj_tekst( 'knop_rondleiding' ) )
 		);
 	}
 
@@ -1055,7 +1054,6 @@ function kbj_render_afsluiter() {
 				. '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="%4$s">%5$s</a></div>'
 				. '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="%6$s">%7$s</a></div>'
 			. '</div>'
-			. '<p class="has-text-align-center kbj-bellen">%8$s <a href="%6$s">%9$s</a>.</p>'
 		. '</div>',
 		get_block_wrapper_attributes( array( 'class' => 'kbj-slot__binnen' ) ),
 		kbj_kombij( $kop ),
@@ -1063,9 +1061,7 @@ function kbj_render_afsluiter() {
 		esc_url( $contact ? get_permalink( $contact ) : home_url( '/contact/' ) ),
 		esc_html( kbj_tekst( 'knop_rondleiding' ) ),
 		esc_attr( kbj_tel_url() ),
-		esc_html( kbj_tekst( 'knop_bellen' ) ),
-		esc_html( kbj_tekst( 'afsluiter_bellen' ) ),
-		esc_html( kbj_tel_tekst() )
+		esc_html( kbj_tekst( 'knop_bellen' ) )
 	);
 }
 

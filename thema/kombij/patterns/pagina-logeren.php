@@ -38,9 +38,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 		array(
 			'U kunt even bijkomen, zonder zorgen',
 			'Uw naaste kan langer thuis blijven wonen',
-			'Een vast logeermoment om naar uit te kijken',
 			'Een rustige overgang als verhuizen later nodig is',
-			'Hulp tijdens het herstel van uw partner',
 			'Zorgeloos op vakantie, want de zorg is geregeld',
 		),
 		'kbj-lijst kbj-lijst--twee'
@@ -56,7 +54,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	. kbj_lijst(
 		array(
 			'<strong>Kennismaken</strong><span>U belt of mailt ons. We maken een afspraak en laten u het huis zien.</span>',
-			'<strong>Zorgplan</strong><span>Samen maken we afspraken over de zorg en over wat uw naaste leuk vindt. De zorg van thuis gaat bij ons gewoon door.</span>',
+			'<strong>Zorgplan</strong><span>Samen maken we afspraken over de zorg en over wat uw naaste leuk vindt.</span>',
 			'<strong>Logeerperiode</strong><span>Een logeerperiode is minimaal 2 nachten. Welke dagen, dat spreken we samen af.</span>',
 			'<strong>Welkom</strong><span>Op de dag van aankomst is de kamer vanaf 10:00 klaar. Medicijnen neemt u mee in een baxterrol van de apotheek.</span>',
 		),

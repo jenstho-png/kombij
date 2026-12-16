@@ -235,7 +235,7 @@ function kbj_bel_link( $klasse, $tekst = true ) {
  * @return string
  */
 function kbj_icoon_telefoon() {
-	return '<svg class="kbj-icoon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+	return '<svg class="kbj-icoon kbj-icoon--bel" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 4.2 2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L7.6 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/><path class="kbj-icoon__golf" d="M15 2.5a6.5 6.5 0 0 1 6.5 6.5M15 6a3 3 0 0 1 3 3"/></svg>';
 }
 
 /**
@@ -253,6 +253,20 @@ function kbj_render_header() {
 		esc_html__( 'Kom kennismaken', 'kombij' )
 	);
 
+	// Staan er vacatures open, dan komt er in het telefoonmenu een regel bij.
+	$werk      = '';
+	$vacatures = function_exists( 'kbj_vacatures_open' ) ? kbj_vacatures_open() : array();
+
+	if ( $vacatures ) {
+		$aantal = count( $vacatures );
+		$werk   = sprintf(
+			'<a class="kbj-menu__werk" href="%1$s"><span>%2$s</span><span class="kbj-menu__teller">%3$s</span></a>',
+			esc_url( home_url( '/werken-bij/' ) ),
+			esc_html__( 'Werken bij KomBij', 'kombij' ),
+			esc_html( sprintf( /* translators: %d: aantal vacatures. */ _n( '%d vacature', '%d vacatures', $aantal, 'kombij' ), $aantal ) )
+		);
+	}
+
 	return sprintf(
 		'<div %1$s><nav class="kbj-menu" aria-label="%2$s">'
 			. '%3$s'
@@ -262,7 +276,7 @@ function kbj_render_header() {
 				. '<span class="kbj-menu__woord">%5$s</span>'
 			. '</button></div>'
 			. '<div class="kbj-menu__binnen" id="kbj-menu-paneel">'
-				. '%6$s'
+				. '%6$s%10$s'
 				. '<div class="kbj-menu__rechts">%7$s%8$s%9$s</div>'
 			. '</div>'
 		. '</nav></div>',
@@ -274,6 +288,7 @@ function kbj_render_header() {
 		kbj_menu_lijst( $items, 'hoofd' ),
 		kbj_bel_link( 'kbj-menu__bel' ),
 		$oproep,
-		kbj_bordje()
+		kbj_bordje(),
+		$werk
 	);
 }

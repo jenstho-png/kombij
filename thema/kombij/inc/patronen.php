@@ -399,8 +399,7 @@ function kbj_vragenblok( $titel, $vragen, $boven = 'Veelgestelde vragen' ) {
 	// Links de kop met een uitweg, rechts de vragen als kaartjes.
 	$kop = kbj_groep(
 		kbj_kop( 2, $titel, 'kbj-schuif' )
-		. kbj_p( 'Staat uw vraag er niet bij? Bel of mail ons gerust, we denken graag met u mee.' )
-		. kbj_knoppen( array( kbj_tel_knop() ) ),
+		. kbj_p( 'Staat uw vraag er niet bij? <a href="' . esc_url( home_url( '/contact/' ) ) . '">Stel hem gerust</a>, we denken graag met u mee.' ),
 		'kbj-vragen__kop'
 	);
 

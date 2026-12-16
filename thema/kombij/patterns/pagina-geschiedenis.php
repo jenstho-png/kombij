@@ -54,7 +54,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	)
 );
 
-echo kbj_beeldband( 'lynn-huiskamer.webp', 'Waar het dorp altijd samenkwam, <span class="kbj-hl-licht">is het nu weer thuis.</span>', 'kerk', '50% 60%' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_beeldband( 'drone-schip-gordijnen.webp', 'Waar het dorp altijd samenkwam, <span class="kbj-hl-licht">is het nu weer thuis.</span>', 'kerk', '50% 55%' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $vroeger = array(
 	array( 'historie-tekening-1750.webp', 'Potloodtekening van het middeleeuwse gebouw, rond 1750' ),
@@ -66,7 +66,7 @@ $vroeger = array(
 
 $nu = array(
 	array( 'shoot-schip-vide.webp', 'Het schip met de tussenverdieping, na de verbouwing' ),
-	array( 'lynn-huiskamer-ramen.webp', 'De huiskamer onder de hoge ramen' ),
+	array( 'drone-toren-maas.webp', 'De toren van KomBij met de Maas erachter, van boven gezien' ),
 	array( 'shoot-terras-deur.webp', 'Het terras naast het gebouw, bij de rode deur' ),
 	array( 'lynn-tafel-ramen.webp', 'Samen koffie aan de grote tafel' ),
 	array( 'lynn-tafel-lachen.webp', 'Corrie maakt een grapje aan tafel' ),

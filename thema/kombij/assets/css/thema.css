@@ -8480,3 +8480,494 @@ html:not(.kbj-logo-gezien) .kbj-menu__logo .kbj-logoraam__glans {
 	hyphens: manual;
 	-webkit-hyphens: manual;
 }
+
+/* ================================================================
+ * Versie 1.8.22: rustiger, schermvullend en duidelijker.
+ * ================================================================ */
+
+/* --- De vacatureregel hoort alleen in het telefoonmenu. --- */
+.kbj-menu__werk {
+	display: none;
+}
+
+/* --- Het belicoon: een lijn, en bij aanwijzen golft het geluid. --- */
+.kbj-icoon--bel .kbj-icoon__golf {
+	opacity: 0;
+	transition: opacity 0.25s var(--kbj-ease);
+}
+
+.kbj-menu__bel-icoon:hover .kbj-icoon__golf,
+.kbj-menu__bel-icoon:focus-visible .kbj-icoon__golf,
+.kbj-menu__bel .kbj-icoon__golf {
+	opacity: 1;
+}
+
+.kbj-menu__bel-icoon:hover .kbj-icoon--bel {
+	animation: kbj-bel 0.6s ease-in-out;
+}
+
+@keyframes kbj-bel {
+	0%, 100% { transform: rotate(0); }
+	20% { transform: rotate(-14deg); }
+	40% { transform: rotate(10deg); }
+	60% { transform: rotate(-6deg); }
+	80% { transform: rotate(3deg); }
+}
+
+/* --- Telefoon en tablet: het menu compacter, zonder streepjes. --- */
+@media (max-width: 1199px) {
+	.kbj-menu .kbj-menu__lijst > li > a,
+	.kbj-menu .kbj-menu__lijst > li > a:hover {
+		min-height: 52px;
+		border-bottom: 0 !important;
+	}
+
+	.kbj-menu__binnen,
+	.kbj-menu[data-open="ja"] .kbj-menu__binnen {
+		justify-content: flex-start;
+		gap: 1.25rem;
+		padding-top: 1rem;
+	}
+
+	.kbj-menu__rechts {
+		margin-top: auto;
+	}
+
+	.kbj-menu__werk {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 1.1rem;
+		border-radius: 16px;
+		background: var(--kbj-ijs);
+		color: var(--kbj-nacht);
+		font-weight: 700;
+		text-decoration: none;
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity 200ms linear, transform 200ms ease-in;
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__werk {
+		opacity: 1;
+		transform: none;
+		transition: opacity 380ms ease-out 380ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 380ms;
+	}
+
+	.kbj-menu__teller {
+		padding: 0.25rem 0.7rem;
+		border-radius: 999px;
+		background: var(--kbj-kerk);
+		color: var(--kbj-wit);
+		font-size: 0.85rem;
+		white-space: nowrap;
+	}
+}
+
+/* --- De startpagina: de foto vult het scherm, de balk ligt er doorzichtig overheen. --- */
+body.home .wp-site-blocks > header.wp-block-template-part:has(> .kbj-header) {
+	position: fixed;
+	left: 0;
+	right: 0;
+}
+
+body.home .kbj-header {
+	transition: background-color 0.35s var(--kbj-ease), border-color 0.35s var(--kbj-ease), box-shadow 0.35s var(--kbj-ease);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) {
+	background: transparent;
+	border-bottom-color: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	box-shadow: none;
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__lijst a,
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__lijst a:hover,
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__lijst a[aria-current="page"],
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__bel {
+	color: var(--kbj-wit);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-logo__woord path,
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-logo__woord {
+	fill: var(--kbj-wit);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__bel-icoon,
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__rechts .kbj-menu__bel {
+	color: var(--kbj-wit);
+	background: rgba(10, 36, 68, 0.6);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__cta {
+	background: var(--kbj-wit);
+	color: var(--kbj-nacht);
+}
+
+html:not(.kbj-menu-open) body.home .kbj-header:not(.is-gescrold) .kbj-menu__knop {
+	background: var(--kbj-wit);
+	color: var(--kbj-nacht);
+}
+
+body.home .kbj-hl-open.kbj-sectie {
+	padding: 0 !important;
+	max-width: none !important;
+	width: 100vw !important;
+	margin-top: 0 !important;
+	margin-left: calc(50% - 50vw) !important;
+	margin-right: calc(50% - 50vw) !important;
+}
+
+body.home .kbj-hl-open .kbj-hl-open__achter,
+body.home .kbj-hl-open .kbj-hl-open__achter .kbj-beeld {
+	width: 100%;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+body.home .kbj-hl-open__achter .kbj-beeld__kader {
+	height: 100vh !important;
+	height: 100svh !important;
+	min-height: 560px;
+	max-height: 1100px;
+	border-radius: 0 !important;
+}
+
+body.home .kbj-hl-open__achter .kbj-beeld__kader img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Bovenin een zachte schaduw, zodat het menu altijd leesbaar blijft. */
+body.home .kbj-hl-open__achter .kbj-beeld__kader::before {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	inset: 0 0 auto;
+	height: 200px;
+	background: linear-gradient(180deg, rgba(10, 36, 68, 0.55), rgba(10, 36, 68, 0));
+	pointer-events: none;
+}
+
+body.home .kbj-hl-open__tekst {
+	bottom: clamp(3rem, 9vh, 7rem);
+}
+
+/* Een pijltje onderaan: hier gaat het verder. */
+body.home .kbj-hl-open::after {
+	content: "";
+	position: absolute;
+	z-index: 3;
+	left: 50%;
+	bottom: 1.5rem;
+	width: 14px;
+	height: 14px;
+	margin-left: -7px;
+	border-right: 2px solid rgba(255, 255, 255, 0.85);
+	border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+	transform: rotate(45deg);
+	animation: kbj-verder 2.2s ease-in-out infinite;
+	pointer-events: none;
+}
+
+@keyframes kbj-verder {
+	0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.85; }
+	50% { transform: translateY(8px) rotate(45deg); opacity: 0.4; }
+}
+
+@media (max-width: 781px) {
+	body.home .kbj-hl-open__tekst {
+		left: var(--kbj-zijkant) !important;
+		right: var(--kbj-zijkant) !important;
+		bottom: 3.5rem;
+	}
+
+	body.home .kbj-hl-open__achter .kbj-beeld__kader img {
+		object-position: 50% 50% !important;
+	}
+
+	body.home .kbj-hl-open::after {
+		bottom: 1.1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.home .kbj-hl-open::after,
+	.kbj-menu__bel-icoon:hover .kbj-icoon--bel {
+		animation: none;
+	}
+}
+
+/* --- Het slotblok loopt over de volle breedte door in de voet. --- */
+.wp-site-blocks main .kbj-slot.kbj-sectie,
+.kbj-slot.kbj-paneel {
+	max-width: none !important;
+	width: 100vw !important;
+	margin: 0 calc(50% - 50vw) !important;
+	border-radius: 0 !important;
+	padding-top: clamp(4rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(4.5rem, 10vw, 8rem) !important;
+}
+
+.kbj-slot.kbj-sectie::before,
+.kbj-slot.kbj-paneel::before {
+	border-radius: 0 !important;
+}
+
+/* Onderaan vloeit de foto over in het nachtblauw van de voet. */
+.kbj-slot.kbj-sectie::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	z-index: 0;
+	height: 45%;
+	background: linear-gradient(180deg, rgba(10, 36, 68, 0), var(--kbj-nacht));
+	pointer-events: none;
+}
+
+.kbj-slot .kbj-slot__binnen {
+	position: relative;
+	z-index: 1;
+}
+
+.wp-site-blocks main:has(.kbj-slot:last-child),
+.wp-site-blocks main > .wp-block-post-content:has(> .kbj-slot:last-child) {
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.wp-site-blocks > footer.wp-block-template-part,
+.wp-site-blocks > footer.wp-block-template-part > .kbj-footer {
+	margin-top: 0 !important;
+}
+
+/* --- De voet: rustiger en beter uitgelijnd. --- */
+.kbj-footer .kbj-vacaturestrook {
+	margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.kbj-footer__boven {
+	row-gap: 2rem;
+	padding-bottom: clamp(2rem, 4vw, 3rem);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kbj-footer h2 {
+	margin: 0 0 0.9rem !important;
+	font-size: 0.8rem !important;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(176, 225, 241, 0.85) !important;
+}
+
+.kbj-footer p,
+.kbj-footer .kbj-gegevens p,
+.kbj-footermenu__lijst a {
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.7;
+}
+
+.kbj-footer .kbj-gegevens a,
+.kbj-footermenu__lijst a {
+	text-decoration: none;
+}
+
+.kbj-footer .kbj-gegevens a:hover,
+.kbj-footermenu__lijst a:hover {
+	color: var(--kbj-wit);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.kbj-footer__onder {
+	padding-top: 1.5rem;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 781px) {
+	.kbj-footer__boven {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.75rem 1.25rem;
+	}
+
+	.kbj-footer__merk {
+		grid-column: 1 / -1;
+	}
+
+	.kbj-footer__nav {
+		grid-column: 1 / -1;
+	}
+
+	.kbj-footer__nav .kbj-footermenu__lijst {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.1rem 1.25rem;
+	}
+
+	.kbj-footer__onder {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+}
+
+/* --- Werken bij op de startpagina: op de telefoon een nette kaart. --- */
+@media (max-width: 781px) {
+	.kbj-werken.alignwide {
+		background: transparent !important;
+		padding: 0 !important;
+	}
+
+	.kbj-werken .kbj-werken__binnen > .kbj-beeld,
+	.kbj-werken .kbj-werken__binnen > .kbj-beeld .kbj-beeld__kader {
+		width: 100% !important;
+		max-width: none !important;
+	}
+
+	.kbj-werken .kbj-werken__binnen > .kbj-beeld .kbj-beeld__kader {
+		aspect-ratio: auto !important;
+		height: 220px !important;
+		max-height: none !important;
+		border-radius: 22px 22px 0 0 !important;
+	}
+
+	.kbj-werken .kbj-werken__binnen > .kbj-beeld .kbj-beeld__kader img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.kbj-werken .kbj-werken__binnen > div:not(.kbj-beeld) {
+		margin: 0 !important;
+		border-radius: 0 0 22px 22px !important;
+		box-shadow: 0 30px 60px -36px rgba(10, 36, 68, 0.4) !important;
+	}
+
+	.kbj-werken .kbj-acties {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+}
+
+/* --- Logeren: de stappen onder elkaar, niet opzij te vegen. --- */
+@media (max-width: 781px) {
+	.kbj-stappen {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		grid-auto-flow: row !important;
+		grid-auto-columns: auto !important;
+		overflow: visible !important;
+		margin-inline: 0 !important;
+		padding: 0 !important;
+		gap: 0.6rem !important;
+		scroll-snap-type: none !important;
+	}
+
+	.kbj-stappen > li {
+		display: grid !important;
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		column-gap: 0.85rem;
+		align-items: start;
+		width: auto !important;
+		min-width: 0 !important;
+		padding: 1rem 1.1rem !important;
+	}
+
+	.kbj-stappen > li::before {
+		grid-row: 1 / span 2;
+		margin: 0 !important;
+	}
+
+	.kbj-stappen > li > strong,
+	.kbj-stappen > li > span {
+		grid-column: 2;
+	}
+}
+
+/* --- Veegrijen: duidelijk dat er meer is. --- */
+.kbj-veeg {
+	display: none;
+}
+
+.kbj-veeg.is-actief {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 0.85rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--kbj-leisteen);
+}
+
+.kbj-donker .kbj-veeg.is-actief,
+.has-nachtblauw-background-color .kbj-veeg.is-actief {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.kbj-veeg__stippen {
+	display: flex;
+	gap: 6px;
+}
+
+.kbj-veeg__stip {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	background: currentColor;
+	opacity: 0.3;
+	transition: width 0.3s var(--kbj-ease), opacity 0.3s var(--kbj-ease);
+}
+
+.kbj-veeg__stip.is-nu {
+	width: 20px;
+	opacity: 1;
+	background: var(--kbj-zee);
+}
+
+.kbj-veeg__tekst {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.kbj-veeg__tekst::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-top: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	transform: rotate(45deg);
+	animation: kbj-veeg 1.6s ease-in-out infinite;
+}
+
+.kbj-veeg.is-einde .kbj-veeg__tekst {
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+@keyframes kbj-veeg {
+	0%, 100% { transform: translateX(0) rotate(45deg); }
+	50% { transform: translateX(5px) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kbj-veeg__tekst::after {
+		animation: none;
+	}
+}
+
+/* Staat het slotblok direct in main (zoals op een vacature), dan is main al schermbreed. */
+.wp-site-blocks main > .wp-block-group.alignfull.kbj-slot.kbj-sectie {
+	width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}

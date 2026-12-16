@@ -103,7 +103,7 @@ add_action( 'wp_head', 'kbj_versiemerk', 1 );
  * @return string[]
  */
 function kbj_scripts() {
-	return array( 'reveal', 'koptekst', 'effecten', 'bordje', 'melding', 'video-facade', 'lichtbak' );
+	return array( 'reveal', 'koptekst', 'effecten', 'bordje', 'melding', 'video-facade', 'lichtbak', 'veeg' );
 }
 
 /**
