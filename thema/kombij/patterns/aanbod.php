@@ -30,7 +30,7 @@ $kaart = function ( $bestand, $alt, $kop, $tekst, $link, $knop, $soort ) {
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_groep(
 		kbj_kop( 2, 'Wat zoekt u voor uw naaste?', 'kbj-schuif' )
-		. kbj_p( 'Drie manieren om bij ons te zijn. Hetzelfde huis, hetzelfde vertrouwde team.' ),
+		. kbj_p( 'Wonen, logeren of overdag komen. Alles in hetzelfde huis, met hetzelfde team.' ),
 		'kbj-kop-groot'
 	)
 	. kbj_groep(

@@ -79,10 +79,49 @@ function kbj_bijwerken() {
 
 	kbj_installatie_paginas();
 	kbj_installatie_menu();
+	kbj_bijwerken_teksten();
 
 	update_option( KBJ_INSTALLATIE, KBJ_VERSION );
 }
 add_action( 'admin_init', 'kbj_bijwerken' );
+
+/**
+ * Standaardteksten die in een nieuwe versie beter zijn geschreven.
+ *
+ * Alleen als er nog precies de oude standaardtekst staat. Heeft de klant de
+ * tekst zelf aangepast, dan blijft die staan.
+ */
+function kbj_bijwerken_teksten() {
+	$opties = get_option( KBJ_OPTIE, array() );
+
+	if ( ! is_array( $opties ) ) {
+		return;
+	}
+
+	$nieuw = array(
+		'afsluiter_tekst' => array(
+			'Zien is ervaren. Plan een rondleiding en voel zelf hoe het bij ons is.',
+			'Kom gerust kijken. Tijdens een rondleiding ziet u zelf hoe het bij ons is.',
+		),
+		'werken_tekst'    => array(
+			'We zoeken regelmatig collega’s in de zorg, en vrijwilligers met een paar uur over. Een klein team, korte lijnen en een werkplek die je nergens anders vindt.',
+			'We zoeken regelmatig collega’s in de zorg, en vrijwilligers met een paar uur over. Een klein team, korte lijnen en een werkplek in een oude kerk.',
+		),
+	);
+
+	$veranderd = false;
+
+	foreach ( $nieuw as $sleutel => $teksten ) {
+		if ( isset( $opties[ $sleutel ] ) && $teksten[0] === $opties[ $sleutel ] ) {
+			$opties[ $sleutel ] = $teksten[1];
+			$veranderd          = true;
+		}
+	}
+
+	if ( $veranderd ) {
+		update_option( KBJ_OPTIE, $opties );
+	}
+}
 
 /**
  * Nette URL's aanzetten als ze nog op de kale ?p=123-vorm staan.

@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Logeren met zorg.
  */
 
-echo kbj_kort( array( array( '2 nachten', 'of langer per keer' ), array( '24 uur', 'zorg, net als thuis' ), array( 'PGB', 'ook mogelijk' ), array( 'Vaak', 'grotendeels vergoed' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '2 nachten', 'of langer per keer' ), array( '24 uur', 'zorg, dag en nacht' ), array( 'PGB', 'ook mogelijk' ), array( 'Vaak', 'grotendeels vergoed' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Zorgen voor een ander is mooi, maar ook zwaar' )
 	. kbj_p( 'Veel mantelzorgers gaan lang door, tot het niet meer gaat. Logeren met zorg, ook wel respijtzorg, geeft u even ruimte. Om te slapen, op vakantie te gaan of even niets te hoeven.' )
@@ -33,7 +33,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 echo kbj_beeldband( 'shoot-raam-zwart.webp', 'U mag even niets. <span class="kbj-hl-licht">Wij zorgen voor uw naaste.</span>', 'kerk', '50% 45%' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	kbj_sectiekop( 'Waarom logeren', 'Wat logeren u kan opleveren', '', false )
+	kbj_sectiekop( 'Waarom logeren', 'Wat logeren u oplevert', '', false )
 	. kbj_lijst(
 		array(
 			'U kunt even bijkomen, zonder zorgen',
@@ -92,7 +92,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 echo kbj_vragenblok( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	'Vragen over logeren',
 	array(
-		array( 'Hoe lang kan iemand logeren?', 'Minimaal 2 nachten. De meeste gasten komen elke week op vaste dagen. Langer logeren, bijvoorbeeld tijdens uw vakantie, kan in overleg.' ),
+		array( 'Hoe lang kan iemand logeren?', 'Minimaal 2 nachten. Veel gasten komen regelmatig terug. Langer logeren, bijvoorbeeld tijdens uw vakantie, kan in overleg.' ),
 		array( 'Welke zorg krijgt mijn naaste tijdens het logeren?', 'Dezelfde zorg als thuis, en meer als dat nodig is. Er is 24 uur per dag zorg. Vooraf maken we een zorgplan met de afspraken en doelen die voor uw naaste belangrijk zijn.' ),
 		array( 'Moet ik bereikbaar zijn tijdens het logeren?', 'Ja. Er moet altijd iemand telefonisch bereikbaar zijn. Meestal is dat de mantelzorger of een ander familielid.' ),
 		array( 'Wat als we moeten annuleren?', 'Laat het ons zo snel mogelijk weten. Bij een medische reden rekenen we niets. In andere gevallen gelden de afspraken uit onze voorwaarden voor logeren.' ),

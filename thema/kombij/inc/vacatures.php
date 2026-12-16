@@ -643,7 +643,7 @@ function kbj_installatie_vacatures() {
 				'taken'     => "Toezicht houden en rondes lopen\nOndersteunen bij zorgvragen en lichte ADL\nVeranderingen in welzijn signaleren\nRust en veiligheid bewaken\nBijzonderheden rapporteren\nLichte huishoudelijke taken",
 				'eisen'     => "Een zorgdiploma, minimaal Helpende Plus\nErvaring in de ouderenzorg\nFlexibel inzetbaar in de nacht",
 				'jij'       => 'Zorgzaam, betrouwbaar en zelfstandig. Je blijft rustig als er iets onverwachts gebeurt.',
-				'bieden'    => "Werken in een warme, kleinschalige omgeving\nEen functie waarin jouw aanwezigheid echt verschil maakt\nEen salaris volgens de CAO VVT\nFijne collega’s en korte lijnen\nFlexibele inzet in overleg",
+				'bieden'    => "Werken in een warme, kleinschalige omgeving\nWerk waarin je echt iets betekent voor de bewoners\nEen salaris volgens de CAO VVT\nFijne collega’s en korte lijnen\nFlexibele inzet in overleg",
 			),
 		),
 	);

@@ -7214,8 +7214,21 @@ body:not(.home) .wp-block-post-content > .kbj-kort-sectie.kbj-sectie {
 	transform: scale(0.965);
 }
 
-.kbj-js .kbj-reveal[data-reveal="klaar"] {
+/* Klaar is klaar: elk effect eindigt op de eigen plek, in de eigen maat. */
+.kbj-js .kbj-reveal[data-effect][data-reveal="klaar"] {
+	transform: none;
 	filter: none;
+}
+
+/* Op een smal scherm een kortere zijstap, zodat niets tegen de rand botst. */
+@media (max-width: 781px) {
+	.kbj-js .kbj-reveal[data-effect="links"] {
+		transform: translateX(-20px);
+	}
+
+	.kbj-js .kbj-reveal[data-effect="rechts"] {
+		transform: translateX(20px);
+	}
 }
 
 /* Koppen: omhoog, uit een waas, of zacht kantelend. */
@@ -8219,4 +8232,251 @@ html:not(.kbj-logo-gezien) .kbj-menu__logo .kbj-logoraam__glans {
 	.kbj-slot .kbj-bellen {
 		display: none;
 	}
+}
+
+/* ------------------------------------------------- telefoon: het menu */
+
+/*
+ * Op telefoon en tablet staan rechts in de balk alleen twee ronde knoppen:
+ * bellen en het menu. Het woord "Menu" is er voor schermlezers. Het paneel
+ * vult het scherm onder de balk, schuift zacht in en de links komen er een
+ * voor een in.
+ */
+@media (max-width: 1199px) {
+	.kbj-menu__snel {
+		gap: 0.5rem;
+	}
+
+	.kbj-menu__bel-icoon,
+	.kbj-menu__knop {
+		width: 46px;
+		min-width: 46px;
+		height: 46px;
+		padding: 0;
+		justify-content: center;
+		border-radius: 50%;
+	}
+
+	.kbj-menu__knop {
+		color: var(--kbj-wit);
+		background: var(--kbj-kerk);
+		transition: background-color var(--kbj-duur) var(--kbj-ease), transform 200ms var(--kbj-ease);
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.kbj-menu__knop:active {
+		transform: scale(0.94);
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__knop {
+		background: var(--kbj-nacht);
+	}
+
+	.kbj-menu__knop:focus-visible {
+		outline: 3px solid var(--kbj-zee);
+		outline-offset: 2px;
+	}
+
+	.kbj-menu__woord {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.kbj-menu__streep,
+	.kbj-menu__streep::before,
+	.kbj-menu__streep::after {
+		width: 18px;
+		transition: transform 320ms cubic-bezier(0.65, 0, 0.35, 1), background-color 160ms linear;
+	}
+
+	.kbj-menu__streep::before {
+		top: -6px;
+	}
+
+	.kbj-menu__streep::after {
+		top: 6px;
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__streep::before {
+		transform: translateY(6px) rotate(45deg);
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__streep::after {
+		transform: translateY(-6px) rotate(-45deg);
+	}
+
+	/* Een vast paneel kan niet in een balk met blur: die maakt er een kader van. */
+	html.kbj-menu-open .kbj-header {
+		backdrop-filter: none;
+		background: var(--kbj-wit);
+	}
+
+	html.kbj-menu-open body {
+		position: fixed;
+		left: 0;
+		right: 0;
+		overflow: hidden;
+	}
+
+	.kbj-menu__lijst > li {
+		width: 100%;
+	}
+
+	.kbj-menu__lijst > li > a {
+		width: 100%;
+	}
+
+	.kbj-menu__binnen,
+	.kbj-menu[data-open="ja"] .kbj-menu__binnen {
+		position: fixed;
+		top: var(--kbj-kophoogte, 66px);
+		left: 0;
+		right: 0;
+		bottom: 0;
+		max-height: none;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 0.5rem var(--kbj-zijkant) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--kbj-wit);
+		border: 0;
+		box-shadow: none;
+	}
+
+	.kbj-menu__binnen {
+		visibility: hidden;
+		opacity: 0;
+		clip-path: inset(0 0 100% 0);
+		transition: clip-path 420ms cubic-bezier(0.65, 0, 0.35, 1), opacity 200ms linear 220ms, visibility 0s linear 420ms;
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__binnen {
+		visibility: visible;
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+		transition: clip-path 480ms cubic-bezier(0.65, 0, 0.35, 1), opacity 0s, visibility 0s;
+	}
+
+	.kbj-menu__lijst {
+		font-size: clamp(1.35rem, 6vw, 1.75rem);
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		text-transform: none;
+	}
+
+	.kbj-menu__lijst a {
+		min-height: 62px;
+		justify-content: space-between;
+		text-transform: none;
+		letter-spacing: -0.01em;
+	}
+
+	/* De onzichtbare vette kopie is alleen voor de rij op de computer. */
+	.kbj-menu__lijst a::after {
+		display: none;
+	}
+
+	.kbj-menu__lijst > li > a,
+	.kbj-menu__lijst > li > a:hover {
+		display: flex;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%23a9bccd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center / 9px 14px no-repeat !important;
+	}
+
+	.kbj-menu__lijst > li > a[aria-current="page"] {
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%231b5381' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center / 9px 14px no-repeat !important;
+	}
+
+	html.kbj-menu-open .kbj-header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+	}
+
+	.kbj-menu__lijst > li,
+	.kbj-menu__rechts > * {
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity 200ms linear, transform 200ms ease-in;
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li,
+	.kbj-menu[data-open="ja"] .kbj-menu__rechts > * {
+		opacity: 1;
+		transform: none;
+		transition: opacity 380ms ease-out, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(1) { transition-delay: 120ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(2) { transition-delay: 160ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(3) { transition-delay: 200ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(4) { transition-delay: 240ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(5) { transition-delay: 280ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(6) { transition-delay: 320ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(7) { transition-delay: 360ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li:nth-child(n+8) { transition-delay: 400ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__rechts > :nth-child(1) { transition-delay: 400ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__rechts > :nth-child(2) { transition-delay: 450ms; }
+	.kbj-menu[data-open="ja"] .kbj-menu__rechts > :nth-child(n+3) { transition-delay: 500ms; }
+
+	.kbj-menu__rechts {
+		padding: 0;
+	}
+}
+
+@media (max-width: 1199px) and (prefers-reduced-motion: reduce) {
+	.kbj-menu__binnen,
+	.kbj-menu[data-open="ja"] .kbj-menu__binnen,
+	.kbj-menu__lijst > li,
+	.kbj-menu__rechts > *,
+	.kbj-menu[data-open="ja"] .kbj-menu__lijst > li,
+	.kbj-menu[data-open="ja"] .kbj-menu__rechts > * {
+		clip-path: none;
+		transform: none;
+		transition: opacity 150ms linear, visibility 0s;
+		transition-delay: 0s;
+	}
+}
+
+/*
+ * De balk blijft bovenaan staan tijdens het scrollen. WordPress zet hem in een
+ * eigen <header> die precies even hoog is; sticky werkt alleen als die
+ * omhulling zelf blijft staan.
+ */
+.wp-site-blocks > header.wp-block-template-part:has(> .kbj-header) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 40;
+}
+
+/*
+ * De grote foto in een album vult precies zijn twee rijen. Zonder dit bepaalt
+ * de foto zelf de hoogte, en valt er naast hem een gat.
+ */
+.kbj-album > .kbj-beeld:nth-child(1) .kbj-beeld__kader {
+	position: relative;
+}
+
+.kbj-album > .kbj-beeld:nth-child(1) .kbj-beeld__kader img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Geen afbreekstreepjes midden in een woord: "fa-milie" leest niet prettig. */
+.kbj-lijst--twee li {
+	hyphens: manual;
+	-webkit-hyphens: manual;
 }

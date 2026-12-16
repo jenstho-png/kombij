@@ -18,7 +18,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	. kbj_lijst(
 		array(
 			'<strong>Via KomBij</strong><em>Wonen, logeren of dagbesteding</em><span>Voor bewoners, logés en gasten van de dagbesteding hoort de zoutkamer erbij. U hoeft niets te regelen, wij plannen het met u in.</span>',
-			'<strong>Los een sessie</strong><em>Voor iedereen</em><span>Wilt u los de zoutkamer gebruiken? Op ' . esc_html( $site_naam ) . ' vindt u alle informatie, de tarieven en de agenda, en reserveert u zelf een sessie.</span>',
+			'<strong>Een losse sessie</strong><em>Voor iedereen</em><span>Wilt u alleen de zoutkamer gebruiken? Op ' . esc_html( $site_naam ) . ' vindt u alle informatie, de tarieven en de agenda, en reserveert u zelf een sessie.</span>',
 		),
 		'kbj-routes'
 	)

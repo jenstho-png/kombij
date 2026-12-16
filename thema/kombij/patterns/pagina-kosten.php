@@ -6,17 +6,16 @@
  * Description: Alle secties onder de kop van de pagina Kosten en financiering.
  */
 
-echo kbj_kort( array( array( '4', 'manieren om zorg te betalen' ), array( 'Vaak', 'grotendeels vergoed' ), array( 'Vanaf € 985', 'per maand voor een kamer' ), array( 'Hulp', 'bij uw aanvraag' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( '4', 'manieren om zorg te betalen' ), array( 'Vaak', 'grotendeels vergoed' ), array( 'Vanaf € 985', 'per maand, met servicekosten' ), array( 'Hulp', 'bij uw aanvraag' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_sectiekop(
 		'De regelingen',
-		'Drie manieren om zorg te betalen',
+		'Vier manieren om zorg te betalen',
 		'Meestal loopt het via de WLZ, de WMO of een PGB. Zonder indicatie kan het ook: dan betaalt u zelf.',
 		false
 	)
-	. kbj_lijst( kbj_regelingen(), 'kbj-regelingen kbj-regelingen--drie' )
-	. kbj_p( 'Heeft u een persoonsgebonden budget (PGB)? Ook dan bent u welkom. Bel ons, dan kijken we samen hoe het werkt.', 'kbj-noot' ),
+	. kbj_lijst( kbj_regelingen(), 'kbj-regelingen' ),
 	array( 'klasse' => 'kbj-reveal' )
 );
 

@@ -48,7 +48,7 @@ $kaart = function ( $kleur, $bestand, $alt, $kop, $tekst, $url, $knop, $soort ) 
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_kop( 2, 'Wat zoekt u voor uw naaste?', 'kbj-schuif', true )
-	. kbj_p( 'Drie manieren om bij ons te zijn. Hetzelfde huis, hetzelfde vertrouwde team.', 'kbj-intro', true )
+	. kbj_p( 'Wonen, logeren of overdag komen. Alles in hetzelfde huis, met hetzelfde team.', 'kbj-intro', true )
 	. kbj_groep(
 		$kaart( 'kerk', 'lynn-kamer-bed.webp', 'Een lichte kamer met een bed en een hoog raam met glas-in-lood', 'Een nieuw thuis', 'Een eigen kamer, met 24-uurszorg.', '/wonen-met-zorg/', 'Wonen met zorg', 'wonen' )
 		. $kaart( 'zee', 'lynn-kamer-fauteuil.webp', 'Een rustige logeerkamer met een fauteuil bij het raam', 'Even op adem komen', 'Uw naaste logeert een periode bij ons. U rust uit, wij zorgen.', '/logeren-met-zorg/', 'Logeren met zorg', 'logeren' )
@@ -61,7 +61,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 // 3. De zin, groot over een foto met een laag nachtblauw.
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	$foto( 'shoot-vide-overzicht.webp', '', 'kbj-hl-tint kbj-hl-tint--nacht kbj-hl-band__beeld', '50% 45%', '21/9' )
-	. kbj_p( 'Een eigen kamer. Vaste gezichten. Koffie als u wakker bent. En <span class="kbj-hl-licht">altijd iemand dichtbij.</span>', 'kbj-hl-band__zin' ),
+	. kbj_p( 'Een eigen kamer, vaste gezichten <span class="kbj-hl-licht">en altijd iemand in de buurt.</span>', 'kbj-hl-band__zin' ),
 	array( 'klasse' => 'kbj-hl kbj-hl-band', 'boven' => '30', 'onder' => '30' )
 );
 
@@ -70,7 +70,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	kbj_groep(
 		kbj_groep(
 			kbj_kop( 2, 'Gebouwd in 1868. Nu weer vol leven.', 'kbj-schuif' )
-			. kbj_p( 'Waar het dorp vroeger samenkwam, wonen, logeren en lachen mensen nu samen. De hoge ramen en de gewelven bleven. De warmte kwam erbij.' )
+			. kbj_p( 'Vroeger kwam het dorp hier samen. Nu wonen en logeren er mensen, en komen ouderen er overdag voor de dagbesteding. De hoge ramen en gewelven zijn gebleven.' )
 			. kbj_knoppen( array( array( 'tekst' => 'Bekijk de geschiedenis', 'url' => '/geschiedenis/' ), array( 'tekst' => 'Ons verhaal', 'url' => '/over-ons/', 'rand' => true ) ) ),
 			'kbj-hl-collage__tekst'
 		)
@@ -112,7 +112,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 		)
 		. kbj_groep(
 			kbj_kop( 2, 'Een familie. Geen instelling.', 'kbj-schuif' )
-			. kbj_p( 'Een moeder, haar dochter en haar schoonzoon uit de regio begonnen KomBij samen. Bewust klein gehouden: hier kent iedereen elkaar bij naam.' )
+			. kbj_p( 'Een moeder, haar dochter en haar schoonzoon uit de regio begonnen KomBij samen. KomBij is bewust klein: iedereen kent elkaar bij naam.' )
 			. kbj_knoppen( array( array( 'tekst' => 'Maak kennis met KomBij', 'url' => '/over-ons/' ) ) ),
 			'kbj-hl-familie__tekst'
 		),

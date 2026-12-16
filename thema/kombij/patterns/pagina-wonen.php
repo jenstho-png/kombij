@@ -10,7 +10,7 @@ echo kbj_kort( array( array( '6', 'bewoners' ), array( '24 uur', 'zorg, dag en n
 
 $verhaal = kbj_kop( 2, 'Leven zoals u gewend bent' )
 	. kbj_p( 'U wilt zelf bepalen hoe uw dag eruitziet, ook als dat lastiger wordt. Wij kijken met u mee en regelen wat niet meer lukt.' )
-	. kbj_p( 'U mag meedoen, u mag rust nemen, en u mag uzelf zijn.', 'kbj-nadruk' );
+	. kbj_p( 'Doe mee als u daar zin in heeft, en neem rust als u dat nodig heeft.', 'kbj-nadruk' );
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_kolommen(

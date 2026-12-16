@@ -7,7 +7,7 @@
  */
 
 $kop   = kbj_kop( 2, 'Gebouwd in 1868. Nu weer vol leven.', 'kbj-schuif' );
-$tekst = kbj_p( 'Waar het dorp vroeger samenkwam, wonen, logeren en lachen mensen nu samen. De hoge ramen en de gewelven bleven. De warmte kwam erbij.' )
+$tekst = kbj_p( 'Vroeger kwam het dorp hier samen. Nu wonen en logeren er mensen, en komen ouderen er overdag voor de dagbesteding. De hoge ramen en gewelven zijn gebleven.' )
 	. kbj_lijst(
 		array(
 			'<strong>1868</strong>gebouwd',

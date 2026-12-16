@@ -50,6 +50,15 @@
 					} );
 
 					kind.parentNode.replaceChild( fragment, kind );
+				} else if ( 1 === kind.nodeType && kind.classList.contains( 'kbj-glanstekst' ) ) {
+					// Glanzende tekst blijft heel: het verloop loopt over de hele woordgroep,
+					// en een los woord erin zou onzichtbaar worden tot het stilstaat.
+					var raam = document.createElement( 'span' );
+
+					raam.className = 'kbj-woord';
+					kind.style.setProperty( '--i', teller++ );
+					kind.parentNode.replaceChild( raam, kind );
+					raam.appendChild( kind );
 				} else if ( 1 === kind.nodeType ) {
 					loop( kind );
 				}

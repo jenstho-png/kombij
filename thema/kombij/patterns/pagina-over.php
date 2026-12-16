@@ -11,7 +11,7 @@ echo kbj_kort( array( array( '1868', 'gebouwd, nu een rijksmonument' ), array( '
 $verhaal = kbj_kop( 2, 'Waarom KomBij?' )
 	. kbj_p( 'Geen instelling met lange gangen, maar een klein huis waar iedereen elkaar kent. Dat wilden Corrie, Chantal en Edwin maken.' )
 	. kbj_p( 'Toen de Lambertuskerk vrijkwam, zagen ze het voor zich. Edwin verbouwde het gebouw zelf, en de ramen, gewelven en pilaren bleven.' )
-	. kbj_p( 'Geen instelling, maar een plek waar u uzelf kunt zijn.', 'kbj-nadruk' );
+	. kbj_p( 'Hier bent u gewoon uzelf.', 'kbj-nadruk' );
 
 echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	kbj_kolommen(

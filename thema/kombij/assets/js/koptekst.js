@@ -56,9 +56,26 @@
 		return;
 	}
 
+	var stand = 0;
+
 	function zet( open ) {
 		menu.dataset.open = open ? 'ja' : 'nee';
 		knop.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		knop.setAttribute( 'aria-label', open ? 'Menu sluiten' : 'Menu openen' );
+		// De pagina eronder staat stil zolang het menu open is, en blijft
+		// daarna op dezelfde plek staan.
+		var body = document.body;
+
+		if ( open && ! document.documentElement.classList.contains( 'kbj-menu-open' ) ) {
+			kophoogte();
+			stand = window.scrollY;
+			body.style.top = -stand + 'px';
+			document.documentElement.classList.add( 'kbj-menu-open' );
+		} else if ( ! open && document.documentElement.classList.contains( 'kbj-menu-open' ) ) {
+			document.documentElement.classList.remove( 'kbj-menu-open' );
+			body.style.top = '';
+			window.scrollTo( { top: stand, left: 0, behavior: 'instant' } );
+		}
 	}
 
 	zet( false );

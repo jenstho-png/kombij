@@ -6,7 +6,7 @@
  * Description: Een grote, rustige zin. Terwijl u scrolt, licht hij woord voor woord op.
  */
 
-$zin     = 'Een eigen kamer. Vaste gezichten. Koffie als u wakker bent. En altijd iemand dichtbij.';
+$zin     = 'Een eigen kamer, vaste gezichten en altijd iemand in de buurt.';
 $woorden = '';
 
 $lijst   = explode( ' ', $zin );

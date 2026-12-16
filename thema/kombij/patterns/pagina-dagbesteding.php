@@ -6,7 +6,7 @@
  * Description: Alle secties onder de kop van de pagina Dagbesteding.
  */
 
-echo kbj_kort( array( array( 'Ma t/m vr', 'van 10:30 tot 16:30' ), array( 'Minimaal 2', 'dagen per week, u kiest welke' ), array( 'WMO', 'WLZ, PGB of particulier' ), array( 'Samen', 'koffie, lunch en activiteiten' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo kbj_kort( array( array( 'Ma t/m vr', 'van 10:30 tot 16:30' ), array( 'Minimaal 2', 'dagen per week, u kiest welke' ), array( 'Vergoed', 'via WMO, WLZ of PGB' ), array( 'Samen', 'koffie, lunch en activiteiten' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 $verhaal = kbj_kop( 2, 'Wat kunt u nog, en wat vindt u leuk?' )
 	. kbj_p( 'Misschien kwam het er nooit van om hobby’s te hebben, of lukt wat u altijd deed niet meer. Samen zoeken we wat bij u past.' )
@@ -99,7 +99,7 @@ echo kbj_sectie( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscape
 	kbj_sectiekop(
 		'Kosten',
 		'Wat kost dagbesteding?',
-		'Meestal vergoed via de WMO van uw gemeente, of via de WLZ. Zonder indicatie kan het ook particulier. Bel ons, dan zoeken we uit wat voor u geldt.',
+		'Meestal vergoed via de WMO van uw gemeente, de WLZ of een PGB. Zonder indicatie kan het ook particulier. Bel ons, dan zoeken we uit wat voor u geldt.',
 		false
 	)
 	. kbj_p( '<a href="/kosten-en-financiering/">Meer over kosten en financiering</a>', 'kbj-verder' ),
