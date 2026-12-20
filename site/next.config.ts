@@ -25,6 +25,9 @@ const config: NextConfig = {
       { source: '/wp-admin/:pad*', destination: '/studio/', permanent: false },
       { source: '/wp-login.php', destination: '/studio/', permanent: false },
       { source: '/home/', destination: '/', permanent: true },
+      { source: '/wp-sitemap.xml', destination: '/sitemap.xml', permanent: true },
+      { source: '/:kaart(wp-sitemap-.*\\.xml)', destination: '/sitemap.xml', permanent: true },
+      { source: '/feed/', destination: '/', permanent: true },
     ];
   },
 };

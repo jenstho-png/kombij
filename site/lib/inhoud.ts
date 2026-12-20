@@ -1,7 +1,8 @@
-// Haalt de inhoud op. Zolang Sanity nog niet gekoppeld is, komt alles uit de map inhoud/.
+// Haalt de inhoud op uit Sanity. Is Sanity (nog) niet gekoppeld of leeg, dan komt alles uit de map inhoud/.
+import { cache } from 'react';
 import instellingenJson from '../inhoud/instellingen.json';
 import type { Instellingen, Pagina } from './types';
-
+import { client } from './sanity.ts';
 
 import home from '../inhoud/paginas/home.json';
 import wonen from '../inhoud/paginas/wonen-met-zorg.json';
@@ -21,27 +22,56 @@ import vHelpende from '../inhoud/paginas/vacatures--helpende-plus.json';
 import vNacht from '../inhoud/paginas/vacatures--nachtdienst.json';
 import nietGevonden from '../inhoud/paginas/niet-gevonden.json';
 
-const ALLE: Pagina[] = [home, wonen, logeren, dagbesteding, kosten, over, geschiedenis, contact, werken, zoutkamer, bedankt, voorwaarden, vIg, vHbo, vHelpende, vNacht] as unknown as Pagina[];
+const LOKAAL = [home, wonen, logeren, dagbesteding, kosten, over, geschiedenis, contact, werken, zoutkamer, bedankt, voorwaarden, vIg, vHbo, vHelpende, vNacht, nietGevonden] as unknown as Pagina[];
+
+type Alles = { paginas: Pagina[]; instellingen: Instellingen };
+
+const VRAAG = `{
+  "paginas": *[_type == "pagina"]{ ..., "pad": coalesce(pad, null) },
+  "instellingen": *[_id == "instellingen"][0],
+  "melding": *[_id == "melding"][0]
+}`;
+
+/** Eén keer per verzoek alles ophalen; Next bewaart het antwoord 60 seconden of tot Sanity laat weten dat er iets is gepubliceerd. */
+const alles = cache(async (): Promise<Alles> => {
+  const lokaal: Alles = { paginas: LOKAAL, instellingen: instellingenJson as Instellingen };
+  if (!client) return lokaal;
+  try {
+    const r = await client.fetch<{ paginas: Pagina[]; instellingen: Instellingen | null; melding: Instellingen['melding'] | null }>(
+      VRAAG,
+      {},
+      { next: { revalidate: 60, tags: ['sanity'] } },
+    );
+    if (!r.paginas?.length || !r.instellingen) return lokaal;
+    return { paginas: r.paginas, instellingen: { ...r.instellingen, melding: r.melding ?? { aan: false } } };
+  } catch (e) {
+    console.error('Sanity niet bereikbaar, de opgeslagen inhoud wordt gebruikt.', e);
+    return lokaal;
+  }
+});
+
+const zichtbaar = (p: Pagina) => !(p.vacature && (p.vacature as { gesloten?: boolean }).gesloten);
+const isNietGevonden = (p: Pagina) => p.pad === null || p.pad === undefined;
 
 export async function allePaginas(): Promise<Pagina[]> {
-  return ALLE;
+  return (await alles()).paginas.filter((p) => zichtbaar(p) && !isNietGevonden(p));
 }
 
 export async function instellingen(): Promise<Instellingen> {
-  const inst = instellingenJson as Instellingen;
-  // Het aantal vacatures volgt uit de vacatures zelf.
-  return { ...inst, aantalVacatures: ALLE.filter((p) => p.vacature).length };
+  const { instellingen: inst } = await alles();
+  const vacatures = (await allePaginas()).filter((p) => p.vacature).length;
+  return { ...inst, aantalVacatures: vacatures };
 }
 
 /** Pad zonder schuine strepen aan begin en eind; '' is de startpagina. */
 export async function pagina(pad: string): Promise<Pagina | null> {
-  return ALLE.find((p) => p.pad === pad) ?? null;
+  return (await allePaginas()).find((p) => p.pad === pad) ?? null;
 }
 
 export async function allePaden(): Promise<string[]> {
-  return ALLE.map((p) => p.pad as string);
+  return (await allePaginas()).map((p) => p.pad as string);
 }
 
 export async function nietGevondenPagina(): Promise<Pagina> {
-  return nietGevonden as Pagina;
+  return (await alles()).paginas.find(isNietGevonden) ?? (nietGevonden as unknown as Pagina);
 }

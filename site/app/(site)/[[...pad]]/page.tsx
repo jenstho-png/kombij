@@ -5,7 +5,9 @@ import { metaVan, Weergave } from '@/lib/weergave';
 
 type Props = { params: Promise<{ pad?: string[] }> };
 
+// Alleen bekende adressen; een nieuwe pagina (zoals een vacature) komt erbij via een nieuwe build, zie api/vernieuw.
 export const dynamicParams = false;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   return (await allePaden()).map((p) => ({ pad: p ? p.split('/') : [] }));

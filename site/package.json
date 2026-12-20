@@ -13,7 +13,9 @@
     "node": ">=22.21"
   },
   "dependencies": {
+    "@sanity/icons": "^5.4.1",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/locale-nl-nl": "^1.1.43",
     "@sanity/vision": "^7.1.0",
     "next": "^16.5.3",
     "next-sanity": "^13.5.2",
