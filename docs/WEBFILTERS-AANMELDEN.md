@@ -46,6 +46,8 @@ De volgorde begint bij de grootste leveranciers van firewalls en webfilters. "Ac
 | 11 | Cloudflare | Cloudflare Gateway, 1.1.1.1 for Families | https://radar.cloudflare.com/domains/feedback/kombijmaasbommel.nl | Health | Nee |
 | 12 | WatchGuard | WatchGuard-firewalls | Gebruikt Forcepoint (nummer 7). Alleen bij een blokkade extra via het WatchGuard Security Portal. | Health and Medicine | Ja |
 | 13 | Netskope | Netskope-gateways | https://www.netskope.com/url-lookup | Health | Mogelijk |
+| 14 | Trend Micro | Trend Micro Apex One, Worry-Free, InterScan | https://global.sitesafety.trendmicro.com, na "Check Now" de knop "Reclassify Request". Bevestigen via een link in de mail. | Health | Nee |
+| 15 | SonicWall | SonicWall-firewalls (CFS) | https://cfssupport.sonicwall.com/Support/web/eng/newui/ratingReview.jsp. Heeft een hCaptcha. | Health | Nee |
 
 Daarnaast, alleen controleren (er hoeft niets aangevraagd te worden als het goed staat):
 
@@ -89,7 +91,7 @@ Gegevens voor elk formulier:
 - E-mail: [E-MAILADRES]
 - Naam: CREAjt, namens KomBij Maasbommel
 
-Werk deze lijst op volgorde af. Open voor elke dienst een nieuw tabblad:
+Werk deze lijst op volgorde af (14 aanvragen en 1 controle). Open voor elke dienst een nieuw tabblad:
 1. Fortinet: https://www.fortiguard.com/webfilter — zoek de site op, klik "Request a review" als de categorie geen zorgcategorie is.
 2. Palo Alto Networks: https://urlfiltering.paloaltonetworks.com — "Test A Site", dan "Request Change".
 3. Zscaler: https://sitereview.zscaler.com — zoek op, dan "Request Review".
@@ -102,7 +104,9 @@ Werk deze lijst op volgorde af. Open voor elke dienst een nieuw tabblad:
 10. OpenText BrightCloud: https://brightcloud.com/tools/change-request.php — zet het vinkje voor e-mailbevestiging aan.
 11. Cloudflare: https://radar.cloudflare.com/domains/feedback/kombijmaasbommel.nl
 12. Netskope: https://www.netskope.com/url-lookup
-13. Alleen controleren: https://transparencyreport.google.com/safe-browsing/search?url=kombijmaasbommel.nl
+13. Trend Micro: https://global.sitesafety.trendmicro.com — "Check Now", dan "Reclassify Request". Kies als beoordeling "Safe". Na het verzenden komt er een bevestigingslink in de mail: zeg mij dat ik die moet aanklikken.
+14. SonicWall: https://cfssupport.sonicwall.com/Support/web/eng/newui/ratingReview.jsp — er staat een hCaptcha; lukt die niet, vraag mij hem op te lossen.
+15. Alleen controleren: https://transparencyreport.google.com/safe-browsing/search?url=kombijmaasbommel.nl
 
 Regels:
 - Staat de site al in een zorgcategorie, vraag dan niets aan en noteer "al goed".
