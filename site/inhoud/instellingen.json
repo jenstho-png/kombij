@@ -1,0 +1,32 @@
+{
+  "naam": "KomBij Maasbommel",
+  "telefoon": "06 25 52 05 63",
+  "email": "info@kombijmaasbommel.nl",
+  "straat": "Raadhuisdijk 44",
+  "postcode": "6627 AD",
+  "plaats": "Maasbommel",
+  "instagram": "https://www.instagram.com/kombij_maasbommel",
+  "facebook": "https://www.facebook.com/61577271294162",
+  "footerZin": "Wonen, logeren en dagbesteding met zorg in Maasbommel.",
+  "openingstijden": [
+    { "wat": "Zorg", "wanneer": "dag en nacht" },
+    { "wat": "Dagbesteding", "wanneer": "ma t/m vr, 10:30 tot 16:30" },
+    { "wat": "Rondleiding", "wanneer": "op afspraak" }
+  ],
+  "bordje": { "wat": "Dagbesteding", "dagen": [1, 2, 3, 4, 5], "open": "10:30", "dicht": "16:30" },
+  "knopKopbalk": { "tekst": "Kom kennismaken", "link": "/contact/" },
+  "vacaturestrook": {
+    "kop": "Hart voor zorg? KomBij ons werken.",
+    "tekst": "We zoeken regelmatig collega’s in de zorg, en vrijwilligers met een paar uur over. Een klein team, korte lijnen en een werkplek in een oude kerk.",
+    "knop": "Bekijk de vacatures"
+  },
+  "melding": {
+    "aan": true,
+    "titel": "Nog plekken vrij in de zoutkamer",
+    "tekst": "Deze week zijn er nog plekken vrij. Een sessie van 50 minuten kost € 25.",
+    "knop": "Reserveer een plek",
+    "link": "/zoutkamer/",
+    "seconden": 12
+  },
+  "aantalVacatures": 4
+}
