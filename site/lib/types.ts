@@ -1,3 +1,6 @@
+import type { Blok } from './blokken.ts';
+import type { VacatureKaart } from './sjablonen/vacatures.ts';
+
 export type Tijd = { wat: string; wanneer: string };
 
 export type Instellingen = {
@@ -26,6 +29,9 @@ export type Pagina = {
   ogType?: string;
   ogBeeld?: string;
   klasse: string;
-  main: string;
+  omhulsel: string;
+  tussen: string;
+  blokken: Blok[];
+  vacature?: Omit<VacatureKaart, 'pad'>;
   jsonld?: string | null;
 };

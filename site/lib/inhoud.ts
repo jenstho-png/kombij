@@ -21,10 +21,16 @@ import vHelpende from '../inhoud/paginas/vacatures--helpende-plus.json';
 import vNacht from '../inhoud/paginas/vacatures--nachtdienst.json';
 import nietGevonden from '../inhoud/paginas/niet-gevonden.json';
 
-const ALLE: Pagina[] = [home, wonen, logeren, dagbesteding, kosten, over, geschiedenis, contact, werken, zoutkamer, bedankt, voorwaarden, vIg, vHbo, vHelpende, vNacht] as Pagina[];
+const ALLE: Pagina[] = [home, wonen, logeren, dagbesteding, kosten, over, geschiedenis, contact, werken, zoutkamer, bedankt, voorwaarden, vIg, vHbo, vHelpende, vNacht] as unknown as Pagina[];
+
+export async function allePaginas(): Promise<Pagina[]> {
+  return ALLE;
+}
 
 export async function instellingen(): Promise<Instellingen> {
-  return instellingenJson as Instellingen;
+  const inst = instellingenJson as Instellingen;
+  // Het aantal vacatures volgt uit de vacatures zelf.
+  return { ...inst, aantalVacatures: ALLE.filter((p) => p.vacature).length };
 }
 
 /** Pad zonder schuine strepen aan begin en eind; '' is de startpagina. */

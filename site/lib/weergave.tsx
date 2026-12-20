@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { Pagina } from './types';
-import { instellingen } from './inhoud';
+import { allePaginas, instellingen } from './inhoud';
 import { paginaHtml } from './opbouw';
 
 export function metaVan(p: Pagina): Metadata {
@@ -26,7 +26,7 @@ export function metaVan(p: Pagina): Metadata {
 /** De pagina zelf. De opbouw is letterlijk die van de huidige site, zodat alle opmaak en scripts blijven werken. */
 export async function Weergave({ p }: { p: Pagina }) {
   const inst = await instellingen();
-  const { site, na } = paginaHtml(p, inst);
+  const { site, na } = paginaHtml(p, inst, await allePaginas());
   return (
     <>
       <a className="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">
