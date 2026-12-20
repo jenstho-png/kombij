@@ -35,7 +35,13 @@ Zoek bij elke dienst de site op en vraag, als dat nodig is, de juiste categorie 
 | [ ] Broadcom (Symantec, Blue Coat) | [sitereview.symantec.com](https://sitereview.symantec.com) | Site opzoeken en zo nodig een andere categorie voorstellen |
 | [ ] Check Point | [urlcat.checkpoint.com](https://urlcat.checkpoint.com) | Site opzoeken en een categorie voorstellen |
 | [ ] Forcepoint | [csi.forcepoint.com](https://csi.forcepoint.com) | Site opzoeken en een categorie voorstellen |
-| [ ] Trellix (McAfee) | [sitelookup.mcafee.com](https://sitelookup.mcafee.com) | Site opzoeken en een categorie voorstellen |
+| [ ] Trellix en Skyhigh (voorheen McAfee) | [trustedsource.org](https://trustedsource.org) | Site opzoeken en een categorie voorstellen |
+| [ ] Sophos | [support.sophos.com](https://support.sophos.com) | "Submit a Sample", soort "Web Address (URL)" |
+| [ ] OpenText BrightCloud (Webroot) | [brightcloud.com/tools/change-request.php](https://brightcloud.com/tools/change-request.php) | Wijziging aanvragen |
+| [ ] Cloudflare | [radar.cloudflare.com/domains/feedback/kombijmaasbommel.nl](https://radar.cloudflare.com/domains/feedback/kombijmaasbommel.nl) | Categorie voorstellen |
+| [ ] Netskope | [netskope.com/url-lookup](https://www.netskope.com/url-lookup) | Opzoeken, "Report Miscategorization" |
+
+De volledige uitleg per dienst, wat er precies ingevuld wordt, en een prompt waarmee Claude in Chrome alles invult, staan in [WEBFILTERS-AANMELDEN.md](WEBFILTERS-AANMELDEN.md). Doe dit pas als de nieuwe site live staat.
 
 Een beoordeling duurt meestal één tot een paar werkdagen. Bewaar de bevestigingsmails.
 
